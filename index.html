@@ -8,163 +8,150 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    .hero-slide { display: none; }
-    .hero-slide.active { display: block; animation: fadeIn 0.5s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
+    .bg-cerulean { background-color: #007BA7; }
+    .bg-cerulean-dark { background-color: #005A7A; }
+    .bg-cerulean-deep { background-color: #003D54; }
+    .text-cerulean { color: #007BA7; }
+    .hover-cerulean:hover { background-color: #006387; }
     .nav-item:hover .mega-menu { display: block; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
 
-  <!-- TOP UTILITY BAR (Modeled on KIU Top Bar) -->
-  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 md:px-10 border-b border-emerald-900">
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-cerulean-deep text-sky-100 text-xs py-2 px-4 md:px-10 border-b border-sky-900">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center space-x-3">
-        <span class="font-bold text-amber-400">Clean Bulungi &amp; Shine!</span>
-        <span class="hidden sm:inline">|</span>
-        <span class="hidden sm:inline">Ishaka – Bushenyi, Western Uganda</span>
+        <span class="font-bold text-amber-300">Clean Bulungi &amp; Shine!</span>
+        <span class="hidden sm:inline">| Bassajja (Next to Chassy Supermarket), Ishaka – Bushenyi</span>
       </div>
       <div class="flex items-center space-x-4 font-medium">
-        <a href="#updates" class="hover:text-amber-400 transition">News &amp; Work</a>
-        <span>•</span>
-        <a href="#branches" class="hover:text-amber-400 transition">Our Branches</a>
-        <span>•</span>
-        <button onclick="openAdminModal()" class="text-emerald-300 hover:text-amber-400 transition font-semibold">Staff Post +</button>
-        <span>•</span>
-        <a href="tel:+256782710526" class="text-amber-400 font-bold hover:underline">Call: +256 782 710 526</a>
+        <button onclick="openModal('adminModal')" class="text-sky-200 hover:text-amber-300 font-semibold">Staff Post +</button>
+        <a href="tel:+256782710526" class="text-amber-300 font-bold">Call: +256 782 710 526</a>
       </div>
     </div>
   </div>
 
-  <!-- MAIN STICKY NAVIGATION WITH KIU-STYLE MEGA-MENUS -->
+  <!-- PAGE HEADER: Logo on the Left, Navigation Buttons on the Right -->
   <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 md:px-10 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-xl shadow">OS</div>
+    <div class="max-w-7xl mx-auto px-4 md:px-10 h-24 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <img src="logo.png" alt="ORA-SHINE Logo" class="h-16 w-auto object-contain" onerror="this.style.display='none'">
         <div>
-          <div class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">ORA-SHINE (U) LTD</div>
-          <div class="text-xs font-semibold text-emerald-700 mt-1">Clean Bulungi &amp; Shine!</div>
+          <div class="font-extrabold text-lg md:text-xl text-slate-900 leading-none tracking-tight">ORA-SHINE (U) LTD</div>
+          <div class="text-xs font-bold text-cerulean mt-1">Clean Bulungi &amp; Shine!</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center space-x-7 font-semibold text-sm text-slate-700 h-full">
-        <a href="#" class="hover:text-emerald-700">Home</a>
-
-        <!-- About Us Mega Dropdown -->
-        <div class="nav-item relative h-full flex items-center">
-          <button class="hover:text-emerald-700 flex items-center gap-1 py-2">
-            About Us
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      <nav class="hidden lg:flex items-center space-x-2 font-semibold text-sm text-slate-700">
+        <a href="#" class="px-3.5 py-2 rounded-lg hover:bg-sky-50 hover:text-cerulean transition">Home</a>
+        <div class="nav-item relative">
+          <button class="px-3.5 py-2 rounded-lg hover:bg-sky-50 hover:text-cerulean transition flex items-center gap-1">
+            Our Services ▾
           </button>
-          <div class="mega-menu hidden absolute left-0 top-20 w-[560px] bg-white shadow-2xl rounded-b-2xl border border-slate-200 p-6 grid grid-cols-2 gap-6">
+          <div class="mega-menu hidden absolute right-0 top-10 w-[560px] bg-white shadow-2xl rounded-2xl border border-slate-200 p-6 grid grid-cols-2 gap-6">
             <div>
-              <h6 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Know ORA-SHINE</h6>
+              <h6 class="text-xs font-bold uppercase text-cerulean mb-2">Cleaning &amp; Garment Care</h6>
               <ul class="space-y-2 text-sm text-slate-600">
-                <li><a href="#about" class="hover:text-emerald-700 block">Welcome to ORA-SHINE (U) LTD</a></li>
-                <li><a href="#about" class="hover:text-emerald-700 block">Our Mission &amp; Hygiene Standards</a></li>
-                <li><a href="#branches" class="hover:text-emerald-700 block">Ishaka-Bushenyi Operations</a></li>
+                <li><a href="#sec-1" class="hover:text-cerulean block">01. Laundry</a></li>
+                <li><a href="#sec-2" class="hover:text-cerulean block">02. Dry Cleaning</a></li>
+                <li><a href="#sec-3" class="hover:text-cerulean block">03. Home Cleaning (&amp; Upholstery)</a></li>
+                <li><a href="#sec-4" class="hover:text-cerulean block">04. Compound Cleaning (&amp; Land scaping)</a></li>
               </ul>
             </div>
             <div>
-              <h6 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Service Units</h6>
+              <h6 class="text-xs font-bold uppercase text-cerulean mb-2">Machines &amp; Technical</h6>
               <ul class="space-y-2 text-sm text-slate-600">
-                <li><a href="#branches" class="hover:text-emerald-700 block">Ishaka Main Laundry Hub</a></li>
-                <li><a href="#branches" class="hover:text-emerald-700 block">Mobile Upholstery &amp; Home Team</a></li>
-                <li><a href="#branches" class="hover:text-emerald-700 block">Grounds &amp; Landscaping Crew</a></li>
+                <li><a href="#sec-5" class="hover:text-cerulean block">05. Selling of cleaning equipment (&amp; Materials)</a></li>
+                <li><a href="#sec-6" class="hover:text-cerulean block">06. Repair &amp; Installation of Equipment</a></li>
               </ul>
             </div>
           </div>
         </div>
-
-        <!-- Services Mega Dropdown -->
-        <div class="nav-item relative h-full flex items-center">
-          <button class="hover:text-emerald-700 flex items-center gap-1 py-2">
-            Our Services
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="mega-menu hidden absolute left-0 top-20 w-[640px] bg-white shadow-2xl rounded-b-2xl border border-slate-200 p-6 grid grid-cols-2 gap-6">
-            <div>
-              <h6 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Garment &amp; Fabric Care</h6>
-              <ul class="space-y-2 text-sm text-slate-600">
-                <li><a href="#packages" class="hover:text-emerald-700 block">01. Everyday Laundry (Wash, Dry &amp; Iron)</a></li>
-                <li><a href="#packages" class="hover:text-emerald-700 block">02. Executive Dry Cleaning</a></li>
-                <li><a href="#packages" class="hover:text-emerald-700 block">Duvets, Blankets &amp; Curtains</a></li>
-              </ul>
-            </div>
-            <div>
-              <h6 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Property &amp; Outdoor Care</h6>
-              <ul class="space-y-2 text-sm text-slate-600">
-                <li><a href="#packages" class="hover:text-emerald-700 block">03. Home Cleaning (&amp; Upholstery)</a></li>
-                <li><a href="#packages" class="hover:text-emerald-700 block">Sofa &amp; Mattress Deep Extraction</a></li>
-                <li><a href="#packages" class="hover:text-emerald-700 block">04. Compound Cleaning (&amp; Landscaping)</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <a href="#updates" class="hover:text-emerald-700">Latest News &amp; Work</a>
-        <a href="#contact" class="hover:text-emerald-700">Contact Us</a>
+        <a href="#updates" class="px-3.5 py-2 rounded-lg hover:bg-sky-50 hover:text-cerulean transition">Latest Work</a>
+        <a href="#footer-contact" class="px-3.5 py-2 rounded-lg hover:bg-sky-50 hover:text-cerulean transition">Contact Us</a>
+        <button onclick="openModal('bookModal')" class="ml-2 bg-cerulean hover-cerulean text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow transition">
+          Book Service
+        </button>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button onclick="openModal('bookModal')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow transition">
+      <div class="flex lg:hidden items-center gap-2">
+        <button onclick="openModal('bookModal')" class="bg-cerulean text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow">
           Book Service
         </button>
       </div>
     </div>
   </header>
 
-  <!-- HERO SLIDER (4 Slides Matching KIU Structure) -->
-  <section class="relative bg-slate-900 text-white overflow-hidden">
-    <!-- Slide 1 -->
-    <div class="hero-slide active py-24 md:py-32 px-4 md:px-10 bg-gradient-to-r from-emerald-950 via-emerald-900 to-slate-900">
-      <div class="max-w-7xl mx-auto">
-        <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase px-3 py-1 rounded-full mb-4">
-          Ishaka – Bushenyi • Laundry, Home &amp; Compound Care
+  <!-- PAGE HERO SECTION -->
+  <section class="bg-cerulean text-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-10 py-14 md:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6">
+        <span class="inline-block bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+          Ishaka – Bushenyi • Western Uganda
         </span>
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-5 max-w-3xl">
-          Spotless Garments. Fresh Homes. Pristine Compounds.
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-snug mb-6">
+          We are the leading Cleaning Company in Western Uganda. We exceptionally offer Laundry, dry cleaning, Home cleaning (&amp; Upholstery), Compound Cleaning (&amp; Land scaping), Selling of cleaning equipment (&amp; Materials), Repair &amp; Installation of Equipment.
         </h1>
-        <p class="text-emerald-100 text-lg mb-8 max-w-2xl">
-          From delicate dry cleaning and deep sofa upholstery extraction to full compound landscaping—ORA-SHINE (U) LTD delivers reliable, professional care every day.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <button onclick="openModal('bookModal')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
-            Book Now
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openModal('bookModal')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow transition">
+            Book a Service Now
           </button>
-          <a href="#pillars" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition">
-            Choose a Service
+          <a href="#services" class="bg-white/15 hover:bg-white/25 border border-white/30 px-6 py-3.5 rounded-xl font-semibold transition">
+            Explore Our Services
           </a>
         </div>
       </div>
+
+      <!-- Hero Photo Collage -->
+      <div class="lg:col-span-6 grid grid-cols-2 gap-3.5">
+        <div class="rounded-2xl overflow-hidden shadow-lg border-2 border-white/20 bg-cerulean-dark h-48 sm:h-56">
+          <img src="laundry2.jpg" alt="ORA-SHINE Duvets" class="w-full h-full object-cover" onerror="this.src='https://unsplash.com'">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg border-2 border-white/20 bg-cerulean-dark h-48 sm:h-56">
+          <img src="dryclean1.jpg" alt="Steam Dry Cleaning" class="w-full h-full object-cover" onerror="this.src='https://unsplash.com'">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg border-2 border-white/20 bg-cerulean-dark h-48 sm:h-56">
+          <img src="compound1.jpg" alt="Compound Landscaping" class="w-full h-full object-cover" onerror="this.src='https://unsplash.com'">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg border-2 border-white/20 bg-cerulean-dark h-48 sm:h-56">
+          <img src="sales1.jpg" alt="Equipment Sales" class="w-full h-full object-cover" onerror="this.src='https://unsplash.com'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 SERVICE SECTIONS (01 to 06: Your Service Titles First, Subtitles & Descriptions After) -->
+  <section id="services" class="max-w-7xl mx-auto px-4 md:px-10 py-16 space-y-10">
+    <div class="border-b border-slate-200 pb-5 flex flex-wrap justify-between items-end gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-cerulean">What We Offer</div>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Our Six Core Services</h2>
+      </div>
+      <span class="text-sm font-semibold text-slate-600">Fast Pickup &amp; Countrywide Delivery • +256 782 710 526</span>
     </div>
 
-    <!-- Slide 2 -->
-    <div class="hero-slide py-24 md:py-32 px-4 md:px-10 bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-900">
-      <div class="max-w-7xl mx-auto">
-        <span class="inline-block bg-emerald-400/20 text-emerald-300 text-xs font-bold uppercase px-3 py-1 rounded-full mb-4">
-          Home Cleaning (&amp; Upholstery)
-        </span>
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-5 max-w-3xl">
-          Deep Sofa, Mattress &amp; Whole-House Cleaning.
-        </h1>
-        <p class="text-slate-200 text-lg mb-8 max-w-2xl">
-          We scrub tiled and cemented floors, sanitize bathrooms and kitchens, and extract deep stains and dust mites from your living room sofas and mattresses.
+    <!-- 01. LAUNDRY -->
+    <div id="sec-1" class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-cerulean mb-1">01.</div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Laundry</h3>
+        <div class="text-xs font-bold uppercase tracking-wider text-cerulean bg-sky-50 inline-block px-3 py-1 rounded-full mt-2 mb-3">
+          Garment &amp; Bedding Care
+        </div>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-5">
+          Everyday clothes, heavy duvets, blankets, bedsheets, and towels washed clean, dried properly, and neatly folded. Fast doorstep pickup and delivery across Ishaka-Bushenyi.
         </p>
-        <button onclick="quickBook('Home Cleaning (& Upholstery)')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
-          Book Home &amp; Upholstery Visit
+        <button onclick="quickBook('Laundry')" class="bg-cerulean hover-cerulean text-white text-sm font-bold px-5 py-2.5 rounded-xl transition">
+          Book Laundry Pickup →
         </button>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+        <img src="laundry1.jpg" alt="ORA-SHINE Laundry Pickup" class="w-full h-60 object-cover rounded-2xl border border-slate-200" onerror="this.src='https://unsplash.com'">
+        <img src="laundry2.jpg" alt="Clean Duvets and Blankets" class="w-full h-60 object-cover rounded-2xl border border-slate-200" onerror="this.src='https://unsplash.com'">
       </div>
     </div>
 
-    <!-- Slide 3 -->
-    <div class="hero-slide py-24 md:py-32 px-4 md:px-10 bg-gradient-to-r from-emerald-900 via-slate-900 to-emerald-950">
-      <div class="max-w-7xl mx-auto">
-        <span class="inline-block bg-amber-400/20 text-amber-300 text-xs font-bold uppercase px-3 py-1 rounded-full mb-4">
-          Compound Cleaning (&amp; Landscaping)
-        </span>
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-5 max-w-3xl">
-          Lush Lawns, Trimmed Hedges &amp; Clean Compounds.
-        </h1>
-        <p class="text-slate-200 text-lg mb-8 max-w-2xl">
-          Keep your residential home, hostel, school, or office premises welcoming year-round with scheduled grass cutting, compound sweeping, and garden landscaping.
+    <!-- 02. DRY CLEANING -->
+    <div id="sec-2" class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 lg:order-2">
