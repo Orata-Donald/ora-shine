@@ -142,6 +142,11 @@
       display: inline-block;
     }
     .btn:hover { background: var(--blue-dark); }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
     .btn-gold {
       background: var(--yellow);
       color: var(--ink);
@@ -260,6 +265,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       margin-top: 10px;
       font-size: 12.5px;
@@ -285,15 +291,38 @@
       transform: scale(1.2);
     }
 
-    /* Updates */
+    /* News & Updates */
     .updates-wrap {
       background: #fff;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
+    .updates-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .updates-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .news-ticker {
+      margin-top: 16px;
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
     .posts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
       margin-top: 24px;
     }
@@ -302,15 +331,33 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .post-card img {
       width: 100%;
-      height: 260px;
+      height: 250px;
       object-fit: contain;
       background: #f1f5f9;
       padding: 6px;
     }
     .post-body { padding: 18px; }
+    .post-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .post-tag {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
 
     /* Footer */
     footer {
@@ -410,9 +457,11 @@
     .modal-box {
       background: #fff;
       border-radius: 18px;
-      max-width: 440px;
+      max-width: 480px;
       width: 100%;
       padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .modal-box input, .modal-box select, .modal-box textarea {
       width: 100%;
@@ -470,7 +519,7 @@
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#">Home</a>
         <a href="#services">Our Services</a>
-        <a href="#updates">Latest Work</a>
+        <a href="#updates">News &amp; Updates</a>
         <a href="#contact">Contact Us</a>
         <button type="button" class="btn" onclick="openM('bookM')">Book Service</button>
       </nav>
@@ -481,15 +530,15 @@
     <div class="hero-inner">
       <div>
         <h1>
-          The Leading Cleaning Company in Western Uganda targeting those who need exceptional Laundry, Dry Cleaning, Home Cleaning (&amp; Upholstery), Compound Cleaning (&amp; Landscaping), Selling of Cleaning Equipment (&amp; Materials), Repair &amp; Installations of Equipment.
+          The Leading Cleaning Company in Western Uganda targeting those who need exceptional Laundry, Dry Cleaning, Home Cleaning (&amp; Upholstery), Compound Cleaning (&amp; Landscaping), Selling of Cleaning Equipment (&amp; Materials), Repair &amp; Installations of Equipment, plus Fast Pick Up &amp; Delivery.
         </h1>
-        <button class="btn btn-gold" onclick="openM('bookM')">Book a Service Now</button>
+        <button type="button" class="btn btn-gold" onclick="openM('bookM')">Book a Service Now</button>
       </div>
       <div class="hero-photos">
-        <img src="Laundry Image 1.jpg" alt="Laundry Image 1">
-        <img src="Dry cleaning image 1.jpg" alt="Dry cleaning image 1">
-        <img src="Compound cleaning image 1.jpg" alt="Compound cleaning image 1">
-        <img src="Equipment sales image 1.jpg" alt="Equipment sales image 1">
+        <img data-auto-base="Laundry Image 1" src="Laundry Image 1.jpg" alt="Laundry Image 1">
+        <img data-auto-base="Dry cleaning image 1" src="Dry cleaning image 1.jpg" alt="Dry cleaning image 1">
+        <img data-auto-base="Compound cleaning image 1" src="Compound cleaning image 1.jpg" alt="Compound cleaning image 1">
+        <img data-auto-base="pick up 1" src="pick up 1.jpg" alt="Pick up 1">
       </div>
     </div>
   </section>
@@ -497,55 +546,71 @@
   <main id="services" class="container">
     <h2 class="section-title"><span class="hl-yellow">Our Core Services</span></h2>
 
-    <div class="card" data-section-name="Laundry" data-photos='["Laundry Image 1.jpg","Laundry Image 2.jpg","Laundry Image 3.jpg","Laundry Image 4.jpg"]'>
+    <div class="card" data-section-name="Laundry" data-photo-bases='["Laundry Image 1","Laundry Image 2","Laundry Image 3","Laundry Image 4"]'>
       <h3><span class="hl-yellow">Laundry</span></h3>
       <span class="badge">Garment &amp; Bedding Care</span>
       <p class="card-desc">Everyday clothes, duvets, blankets, bedsheets, and towels washed fresh and folded neatly with fast pickup across Ishaka-Bushenyi.</p>
       <button type="button" class="btn" onclick="book('Laundry')">Book Laundry</button>
     </div>
 
-    <div class="card" data-section-name="Dry Cleaning" data-photos='["Dry cleaning image 1.jpg","Dry cleaning image 2.jpg","Dry cleaning image 3.jpg","Dry cleaning image 4.jpg"]'>
+    <div class="card" data-section-name="Dry Cleaning" data-photo-bases='["Dry cleaning image 1","Dry cleaning image 2","Dry cleaning image 3","Dry cleaning image 4"]'>
       <h3><span class="hl-yellow">Dry Cleaning</span></h3>
       <span class="badge">Delicate &amp; Formal Wear</span>
       <p class="card-desc">Gentle fabric care and steam finishing for suits, wedding gowns, graduation attire, silk, and curtains without shrinking or fading.</p>
       <button type="button" class="btn" onclick="book('Dry Cleaning')">Book Dry Cleaning</button>
     </div>
 
-    <div class="card" data-section-name="Home Cleaning (& Upholstery)" data-photos='["Home cleaning image 1.jpg","Home cleaning image 2.jpg","Home cleaning image 3.jpg","Home cleaning image 4.jpg"]'>
+    <div class="card" data-section-name="Home Cleaning (& Upholstery)" data-photo-bases='["upholstery 1","upholstery 2","upholstery 3","upholstery 4"]'>
       <h3><span class="hl-yellow">Home Cleaning (&amp; Upholstery)</span></h3>
       <span class="badge">Indoor Deep Hygiene</span>
       <p class="card-desc">Floor mopping, bathroom and kitchen scrubbing, plus deep shampoo extraction for sofas, carpets, and mattresses right at your home.</p>
       <button type="button" class="btn" onclick="book('Home Cleaning (& Upholstery)')">Book Home &amp; Sofa Clean</button>
     </div>
 
-    <div class="card" data-section-name="Compound Cleaning (& Landscaping)" data-photos='["Compound cleaning image 1.jpg","Compound cleaning image 2.jpg","Compound cleaning image 3.jpg","Compound cleaning image 4.jpg"]'>
+    <div class="card" data-section-name="Compound Cleaning (& Landscaping)" data-photo-bases='["Compound cleaning image 1","Compound cleaning image 2","Compound cleaning image 3","Compound cleaning image 4"]'>
       <h3><span class="hl-yellow">Compound Cleaning (&amp; Landscaping)</span></h3>
       <span class="badge">Grounds &amp; Gardens</span>
       <p class="card-desc">Grass cutting, hedge trimming, compound sweeping, and garden care for homes, hostels, schools, and offices.</p>
       <button type="button" class="btn" onclick="book('Compound Cleaning (& Landscaping)')">Book Compound Crew</button>
     </div>
 
-    <div class="card" data-section-name="Selling of Cleaning Equipment (& Materials)" data-photos='["Equipment sales image 1.jpg","Equipment sales image 2.jpg","Equipment sales image 3.jpg","Equipment sales image 4.jpg"]'>
+    <div class="card" data-section-name="Selling of Cleaning Equipment (& Materials)" data-photo-bases='["Equipment sales image 1","Equipment sales image 2","Equipment sales image 3","Equipment sales image 4"]'>
       <h3><span class="hl-yellow">Selling of Cleaning Equipment (&amp; Materials)</span></h3>
       <span class="badge">Machines &amp; Supplies</span>
       <p class="card-desc">Brand-new Hisense, LG, Samsung, and CHiQ washing machines (6kg–18kg), stacking kits, and quality cleaning detergents with countrywide delivery.</p>
       <button type="button" class="btn" onclick="book('Selling of Cleaning Equipment (& Materials)')">Order Equipment</button>
     </div>
 
-    <div class="card" data-section-name="Repair & Installations of Equipment" data-photos='["Repair image 1.jpg","Repair image 2.jpg","Repair image 3.jpg","Repair image 4.jpg"]'>
+    <div class="card" data-section-name="Repair & Installations of Equipment" data-photo-bases='["Repair image 1","Repair image 2","Repair image 3","Repair image 4"]'>
       <h3><span class="hl-yellow">Repair &amp; Installations of Equipment</span></h3>
       <span class="badge">Technical Support</span>
       <p class="card-desc">Plumbing hookups, drainage setup, diagnostics, and spare-part repairs for domestic and commercial washing machines and dryers.</p>
       <button type="button" class="btn" onclick="book('Repair & Installations of Equipment')">Request Technician</button>
     </div>
+
+    <div class="card" data-section-name="Deliver & Pick up" data-photo-bases='["pick up 1","pick up 2","pick up 3","pick up 4"]'>
+      <h3><span class="hl-yellow">Deliver &amp; Pick up</span></h3>
+      <span class="badge">Fast Pick Up &amp; Delivery</span>
+      <p class="card-desc">Doorstep collection and return delivery for laundry, dry cleaning, upholstery items, and equipment across Ishaka-Bushenyi and Fort Portal.</p>
+      <button type="button" class="btn" onclick="book('Deliver & Pick up')">Book Pick Up &amp; Delivery</button>
+    </div>
   </main>
 
   <section id="updates" class="updates-wrap">
     <div class="container">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <h2><span class="hl-yellow">Recent Work &amp; Updates</span></h2>
-        <button type="button" class="btn" onclick="openM('adminM')">+ Post Update (Staff)</button>
+      <div class="updates-head">
+        <h2><span class="hl-yellow">News &amp; Updates</span></h2>
+        <div class="updates-actions">
+          <button type="button" class="btn" onclick="openM('adminM')">+ Publish News</button>
+          <button type="button" class="btn btn-secondary" onclick="exportNewsJson()">Download news.json</button>
+          <button type="button" class="btn btn-secondary" onclick="resetNews()">Reset Local</button>
+        </div>
       </div>
+
+      <div id="newsHeadline" class="news-ticker">
+        Latest Notice: Fast pick up &amp; delivery active in Ishaka-Bushenyi (Bassajja) and Fort Portal (Kagote).
+      </div>
+
       <div id="postsGrid" class="posts-grid"></div>
     </div>
   </section>
@@ -582,10 +647,10 @@
       <nav class="foot-nav" aria-label="Footer navigation">
         <a href="#">Home</a>
         <a href="#services">Our Services</a>
-        <a href="#updates">Latest Work</a>
+        <a href="#updates">News &amp; Updates</a>
         <a href="#contact">Contact Us</a>
         <button type="button" onclick="openM('bookM')">Book Service</button>
-        <button type="button" onclick="openM('adminM')">Staff Post +</button>
+        <button type="button" onclick="openM('adminM')">Publish News +</button>
       </nav>
 
       <div class="foot-grid">
@@ -624,30 +689,33 @@
           <option>Compound Cleaning (&amp; Landscaping)</option>
           <option>Selling of Cleaning Equipment (&amp; Materials)</option>
           <option>Repair &amp; Installations of Equipment</option>
+          <option>Deliver &amp; Pick up</option>
         </select>
         <label>Details / Location</label>
         <textarea id="bNotes" rows="3" placeholder="Branch (Ishaka-Bushenyi or Fort Portal), pickup address, items..."></textarea>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button type="button" class="btn" style="background:#64748b;" onclick="closeM('bookM')">Cancel</button>
+          <button type="button" class="btn btn-secondary" onclick="closeM('bookM')">Cancel</button>
           <button type="submit" class="btn">Send Booking</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Staff Post Modal -->
+  <!-- News Publisher Modal -->
   <div id="adminM" class="modal" onclick="if(event.target===this)closeM('adminM')">
     <div class="modal-box">
-      <h3 style="margin-bottom:12px;"><span class="hl-yellow">Post Work Update</span></h3>
+      <h3 style="margin-bottom:12px;"><span class="hl-yellow">Publish News / Update</span></h3>
       <form onsubmit="addPost(event)">
-        <label>Title</label>
-        <input type="text" id="pTitle" required placeholder="e.g. Hostel duvet batch completed">
-        <label>Image URL or filename</label>
+        <label>Category / Tag</label>
+        <input type="text" id="pTag" value="Branch News" required placeholder="e.g. Offer, Notice, Operations">
+        <label>Headline</label>
+        <input type="text" id="pTitle" required placeholder="e.g. Extended pickup hours in Ishaka">
+        <label>Photo filename (or URL)</label>
         <input type="text" id="pImg" value="Laundry Image 1.jpg" required>
-        <label>Caption</label>
-        <textarea id="pBody" rows="3" required placeholder="Short summary of work done..."></textarea>
+        <label>News Summary</label>
+        <textarea id="pBody" rows="3" required placeholder="Write the announcement for customers..."></textarea>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button type="button" class="btn" style="background:#64748b;" onclick="closeM('adminM')">Cancel</button>
+          <button type="button" class="btn btn-secondary" onclick="closeM('adminM')">Cancel</button>
           <button type="submit" class="btn">Publish</button>
         </div>
       </form>
@@ -655,10 +723,24 @@
   </div>
 
   <script>
-    const POSTS_KEY = 'orashine_posts_v1';
-    const defaultPosts = [
-      { title: 'Laundry & Bedding Dispatch', img: 'Laundry Image 1.jpg', body: 'Freshly washed and folded student and family bedding ready for pickup.' },
-      { title: 'Compound & Landscaping Crew', img: 'Compound cleaning image 1.jpg', body: 'Trimmed hedges and clean grounds across Ishaka-Bushenyi.' }
+    const NEWS_KEY = 'orashine_news_v2';
+    const IMAGE_EXTS = ['.jpg', '.JPG', '.jpeg', '.JPEG', '.png', '.PNG', '.webp', '.WEBP'];
+
+    const defaultNews = [
+      {
+        tag: 'Laundry',
+        date: 'Dec 2026',
+        title: 'Hostel & Family Bedding Express',
+        img: 'Laundry Image 1.jpg',
+        body: 'Fast collection and fresh folding across Ishaka-Bushenyi and Fort Portal.'
+      },
+      {
+        tag: 'Deliver & Pick up',
+        date: 'Dec 2026',
+        title: 'Fast Pick Up & Delivery Active',
+        img: 'pick up 1.jpg',
+        body: 'Doorstep pickup and return delivery for homes, hostels, and offices.'
+      }
     ];
 
     function openM(id) { document.getElementById(id).classList.add('open'); }
@@ -668,18 +750,59 @@
       openM('bookM');
     }
 
+    function buildCandidateUrls(baseName) {
+      if (/^https?:\/\//i.test(baseName)) return [baseName];
+      const clean = baseName.replace(/\.(jpe?g|png|webp)$/i, '');
+      const variants = [
+        clean,
+        clean.replace(/\s+/g, ' '),
+        clean.toLowerCase(),
+        clean.replace(/\s+/g, '-').toLowerCase(),
+        clean.replace(/\s+/g, '_')
+      ];
+      const uniqueBases = [...new Set(variants)];
+      const urls = [];
+      uniqueBases.forEach(b => {
+        IMAGE_EXTS.forEach(ext => urls.push(encodeURI(b + ext)));
+      });
+      return [...new Set(urls)];
+    }
+
+    function attachSmartImage(imgEl, baseOrFile, fallbackAlt) {
+      const candidates = buildCandidateUrls(baseOrFile);
+      let idx = 0;
+      imgEl.alt = fallbackAlt;
+      imgEl.src = candidates[0];
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          imgEl.onerror = null;
+          imgEl.alt = `${baseOrFile} (upload matching file to GitHub)`;
+        }
+      };
+    }
+
+    function initHeroImages() {
+      document.querySelectorAll('.hero-photos img[data-auto-base]').forEach(img => {
+        const base = img.getAttribute('data-auto-base');
+        attachSmartImage(img, base, base);
+      });
+    }
+
     function initScrollGalleries() {
-      const cards = document.querySelectorAll('.card[data-photos]');
+      const cards = document.querySelectorAll('.card[data-photo-bases]');
       const timers = new WeakMap();
 
       cards.forEach(card => {
-        let photos = [];
+        let bases = [];
         try {
-          photos = JSON.parse(card.getAttribute('data-photos') || '[]');
+          bases = JSON.parse(card.getAttribute('data-photo-bases') || '[]');
         } catch (err) {
-          photos = [];
+          bases = [];
         }
-        if (!photos.length) return;
+        if (!bases.length) return;
 
         const sectionName = card.getAttribute('data-section-name') || 'Service';
         const button = card.querySelector('button.btn');
@@ -691,17 +814,13 @@
         track.className = 'section-gallery-track';
         track.setAttribute('aria-label', `${sectionName} photo gallery`);
 
-        photos.forEach((photo, idx) => {
+        bases.forEach((base, idx) => {
           const slide = document.createElement('div');
           slide.className = 'section-gallery-slide';
 
           const img = document.createElement('img');
-          img.src = photo;
-          img.alt = `${sectionName} Image ${idx + 1}`;
           img.loading = 'eager';
-          img.onerror = () => {
-            img.alt = `${photo} (check exact filename/extension in GitHub)`;
-          };
+          attachSmartImage(img, base, `${sectionName} Image ${idx + 1}`);
 
           slide.appendChild(img);
           track.appendChild(slide);
@@ -711,12 +830,12 @@
         footerBar.className = 'section-gallery-footer';
 
         const counter = document.createElement('span');
-        counter.textContent = `Photo 1 of ${photos.length} • Swipe sideways or auto-flips every 3s`;
+        counter.textContent = `Photo 1 of ${bases.length} • Swipe sideways or auto-flips every 3s`;
 
         const dotsWrap = document.createElement('div');
         dotsWrap.className = 'section-gallery-dots';
 
-        const dots = photos.map((_, idx) => {
+        const dots = bases.map((_, idx) => {
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = `gallery-dot${idx === 0 ? ' active' : ''}`;
@@ -744,13 +863,13 @@
         let scrollSyncId = null;
 
         function setActiveDot(idx) {
-          currentIndex = ((idx % photos.length) + photos.length) % photos.length;
+          currentIndex = ((idx % bases.length) + bases.length) % bases.length;
           dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-          counter.textContent = `Photo ${currentIndex + 1} of ${photos.length} • Swipe sideways or auto-flips every 3s`;
+          counter.textContent = `Photo ${currentIndex + 1} of ${bases.length} • Swipe sideways or auto-flips every 3s`;
         }
 
         function goToIndex(idx, behavior = 'auto') {
-          const targetIdx = ((idx % photos.length) + photos.length) % photos.length;
+          const targetIdx = ((idx % bases.length) + bases.length) % bases.length;
           setActiveDot(targetIdx);
           track.scrollTo({
             left: targetIdx * track.clientWidth,
@@ -770,7 +889,7 @@
           stopTimer();
           currentIndex = startIndex;
           const intervalId = setInterval(() => {
-            const nextIdx = (currentIndex + 1) % photos.length;
+            const nextIdx = (currentIndex + 1) % bases.length;
             goToIndex(nextIdx, 'smooth');
           }, 3000);
           timers.set(card, intervalId);
@@ -781,7 +900,7 @@
           scrollSyncId = requestAnimationFrame(() => {
             const slideWidth = track.clientWidth || 1;
             const nearest = Math.round(track.scrollLeft / slideWidth);
-            if (nearest !== currentIndex && nearest >= 0 && nearest < photos.length) {
+            if (nearest !== currentIndex && nearest >= 0 && nearest < bases.length) {
               setActiveDot(nearest);
             }
           });
@@ -824,32 +943,105 @@
       });
     }
 
-    function renderPosts() {
-      const posts = JSON.parse(localStorage.getItem(POSTS_KEY) || 'null') || defaultPosts;
+    function getLocalNews() {
+      try {
+        const raw = localStorage.getItem(NEWS_KEY);
+        if (!raw) return defaultNews;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultNews;
+      } catch (e) {
+        return defaultNews;
+      }
+    }
+
+    function renderNews(items) {
       const grid = document.getElementById('postsGrid');
-      grid.innerHTML = posts.map(p => `
-        <article class="post-card">
-          <img src="${p.img}" alt="${p.title}" onerror="this.style.display='none'">
-          <div class="post-body">
-            <h4 style="margin-bottom:6px;"><span class="hl-yellow">${p.title}</span></h4>
-            <p style="font-size:13px;color:#475569;">${p.body}</p>
+      const headline = document.getElementById('newsHeadline');
+      if (items.length) {
+        headline.textContent = `Latest Notice: ${items[0].title} — ${items[0].body}`;
+      }
+      grid.innerHTML = '';
+      items.forEach(p => {
+        const article = document.createElement('article');
+        article.className = 'post-card';
+
+        const img = document.createElement('img');
+        attachSmartImage(img, p.img || 'Laundry Image 1', p.title);
+
+        const body = document.createElement('div');
+        body.className = 'post-body';
+        body.innerHTML = `
+          <div class="post-meta">
+            <span class="post-tag">${escapeHtml(p.tag || 'News')}</span>
+            <span>${escapeHtml(p.date || '')}</span>
           </div>
-        </article>
-      `).join('');
+          <h4 style="margin-bottom:8px;"><span class="hl-yellow">${escapeHtml(p.title)}</span></h4>
+          <p style="font-size:13.5px;color:#475569;">${escapeHtml(p.body)}</p>
+        `;
+
+        article.appendChild(img);
+        article.appendChild(body);
+        grid.appendChild(article);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadNews() {
+      const localItems = getLocalNews();
+      renderNews(localItems);
+      try {
+        const res = await fetch('news.json', { cache: 'no-store' });
+        if (res.ok) {
+          const repoItems = await res.json();
+          if (Array.isArray(repoItems) && repoItems.length) {
+            renderNews(repoItems);
+          }
+        }
+      } catch (e) {
+        // Offline or local file:// preview uses localStorage/defaultNews
+      }
     }
 
     function addPost(e) {
       e.preventDefault();
-      const posts = JSON.parse(localStorage.getItem(POSTS_KEY) || 'null') || defaultPosts;
-      posts.unshift({
+      const items = getLocalNews();
+      const nowLabel = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      items.unshift({
+        tag: document.getElementById('pTag').value.trim(),
+        date: nowLabel,
         title: document.getElementById('pTitle').value.trim(),
         img: document.getElementById('pImg').value.trim(),
         body: document.getElementById('pBody').value.trim()
       });
-      localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
-      renderPosts();
+      localStorage.setItem(NEWS_KEY, JSON.stringify(items));
+      renderNews(items);
       e.target.reset();
+      document.getElementById('pTag').value = 'Branch News';
+      document.getElementById('pImg').value = 'Laundry Image 1.jpg';
       closeM('adminM');
+    }
+
+    function exportNewsJson() {
+      const data = JSON.stringify(getLocalNews(), null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'news.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetNews() {
+      localStorage.removeItem(NEWS_KEY);
+      loadNews();
     }
 
     function submitBook(e) {
@@ -864,8 +1056,9 @@
       closeM('bookM');
     }
 
+    initHeroImages();
     initScrollGalleries();
-    renderPosts();
+    loadNews();
   </script>
 </body>
 </html>
