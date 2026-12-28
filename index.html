@@ -228,7 +228,7 @@
     }
     .card-desc { color: var(--muted); font-size: 16px; max-width: 820px; }
 
-    /* 4-image full-frame horizontal scroll + 3s auto-flip between text and button */
+    /* Full-frame horizontal scroll + 3s auto-flip between text and button */
     .section-gallery {
       width: 100%;
       background: #f1f5f9;
@@ -536,9 +536,9 @@
       </div>
       <div class="hero-photos">
         <img data-auto-base="Laundry Image 1" src="Laundry Image 1.jpg" alt="Laundry Image 1">
-        <img data-auto-base="Dry cleaning image 1" src="Dry cleaning image 1.jpg" alt="Dry cleaning image 1">
-        <img data-auto-base="Compound cleaning image 1" src="Compound cleaning image 1.jpg" alt="Compound cleaning image 1">
-        <img data-auto-base="pick up 1" src="pick up 1.jpg" alt="Pick up 1">
+        <img data-auto-base="Dry cleaning 1" src="Dry cleaning 1.jpg" alt="Dry cleaning 1">
+        <img data-auto-base="Compound Cleaning (& Land Scaping) 1" src="Compound Cleaning (& Land Scaping) 1.jpg" alt="Compound Cleaning (& Land Scaping) 1">
+        <img data-auto-base="Pick up 1" src="Pick up 1.jpg" alt="Pick up 1">
       </div>
     </div>
   </section>
@@ -553,21 +553,21 @@
       <button type="button" class="btn" onclick="book('Laundry')">Book Laundry</button>
     </div>
 
-    <div class="card" data-section-name="Dry Cleaning" data-photo-bases='["Dry cleaning image 1","Dry cleaning image 2","Dry cleaning image 3","Dry cleaning image 4"]'>
+    <div class="card" data-section-name="Dry Cleaning" data-photo-bases='["Dry cleaning 1","Dry cleaning 2","Dry cleaning 3"]'>
       <h3><span class="hl-yellow">Dry Cleaning</span></h3>
       <span class="badge">Delicate &amp; Formal Wear</span>
       <p class="card-desc">Gentle fabric care and steam finishing for suits, wedding gowns, graduation attire, silk, and curtains without shrinking or fading.</p>
       <button type="button" class="btn" onclick="book('Dry Cleaning')">Book Dry Cleaning</button>
     </div>
 
-    <div class="card" data-section-name="Home Cleaning (& Upholstery)" data-photo-bases='["upholstery 1","upholstery 2","upholstery 3","upholstery 4"]'>
+    <div class="card" data-section-name="Home Cleaning (& Upholstery)" data-photo-bases='["Upholstery 1","Upholstery 3","Upholstery 4"]'>
       <h3><span class="hl-yellow">Home Cleaning (&amp; Upholstery)</span></h3>
       <span class="badge">Indoor Deep Hygiene</span>
       <p class="card-desc">Floor mopping, bathroom and kitchen scrubbing, plus deep shampoo extraction for sofas, carpets, and mattresses right at your home.</p>
       <button type="button" class="btn" onclick="book('Home Cleaning (& Upholstery)')">Book Home &amp; Sofa Clean</button>
     </div>
 
-    <div class="card" data-section-name="Compound Cleaning (& Landscaping)" data-photo-bases='["Compound cleaning image 1","Compound cleaning image 2","Compound cleaning image 3","Compound cleaning image 4"]'>
+    <div class="card" data-section-name="Compound Cleaning (& Landscaping)" data-photo-bases='["Compound Cleaning (& Land Scaping) 1","Compound Cleaning (& Land Scaping) 2","Compound Cleaning (& Land Scaping) 4"]'>
       <h3><span class="hl-yellow">Compound Cleaning (&amp; Landscaping)</span></h3>
       <span class="badge">Grounds &amp; Gardens</span>
       <p class="card-desc">Grass cutting, hedge trimming, compound sweeping, and garden care for homes, hostels, schools, and offices.</p>
@@ -588,7 +588,7 @@
       <button type="button" class="btn" onclick="book('Repair & Installations of Equipment')">Request Technician</button>
     </div>
 
-    <div class="card" data-section-name="Deliver & Pick up" data-photo-bases='["pick up 1","pick up 2","pick up 3","pick up 4"]'>
+    <div class="card" data-section-name="Deliver & Pick up" data-photo-bases='["Pick up 1","Pick up 2"]'>
       <h3><span class="hl-yellow">Deliver &amp; Pick up</span></h3>
       <span class="badge">Fast Pick Up &amp; Delivery</span>
       <p class="card-desc">Doorstep collection and return delivery for laundry, dry cleaning, upholstery items, and equipment across Ishaka-Bushenyi and Fort Portal.</p>
@@ -738,7 +738,7 @@
         tag: 'Deliver & Pick up',
         date: 'Dec 2026',
         title: 'Fast Pick Up & Delivery Active',
-        img: 'pick up 1.jpg',
+        img: 'Pick up 1.jpg',
         body: 'Doorstep pickup and return delivery for homes, hostels, and offices.'
       }
     ];
@@ -753,10 +753,14 @@
     function buildCandidateUrls(baseName) {
       if (/^https?:\/\//i.test(baseName)) return [baseName];
       const clean = baseName.replace(/\.(jpe?g|png|webp)$/i, '');
+      const noAmp = clean.replace(/&/g, 'and');
+      const compactSpaces = clean.replace(/\s+/g, ' ').trim();
       const variants = [
         clean,
-        clean.replace(/\s+/g, ' '),
+        compactSpaces,
+        noAmp,
         clean.toLowerCase(),
+        noAmp.toLowerCase(),
         clean.replace(/\s+/g, '-').toLowerCase(),
         clean.replace(/\s+/g, '_')
       ];
@@ -779,7 +783,7 @@
           imgEl.src = candidates[idx];
         } else {
           imgEl.onerror = null;
-          imgEl.alt = `${baseOrFile} (upload matching file to GitHub)`;
+          imgEl.alt = `${baseOrFile} (check exact filename in GitHub)`;
         }
       };
     }
