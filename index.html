@@ -204,7 +204,7 @@
       padding: 32px;
       margin-bottom: 32px;
       display: grid;
-      grid-template-columns: minmax(290px, 1fr) minmax(360px, 1.45fr);
+      grid-template-columns: minmax(290px, 1fr) minmax(380px, 1.45fr);
       gap: 28px;
       align-items: center;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
@@ -223,20 +223,49 @@
     }
     .card p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
 
-    .imgs-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .imgs-2 img, .img-1 img {
-      width: 100%;
-      height: 320px;
-      object-fit: contain;
+    /* Automatic 4-image full-frame scroll cycler */
+    .section-gallery {
+      position: relative;
       background: #f1f5f9;
-      border-radius: 14px;
       border: 1px solid var(--border);
-      padding: 6px;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .section-gallery-stage {
+      width: 100%;
+      height: clamp(260px, 42vw, 430px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #e2e8f0;
+    }
+    .section-gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       filter: contrast(1.03);
+      transition: opacity 0.2s ease;
+    }
+    .section-gallery-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .gallery-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+    }
+    .gallery-dot.active {
+      background: var(--blue);
+      transform: scale(1.2);
     }
 
     /* Updates */
@@ -380,9 +409,6 @@
         grid-template-columns: 1fr;
         padding: 22px;
       }
-      .imgs-2 img, .img-1 img {
-        height: 240px;
-      }
     }
     @media (max-width: 820px) {
       .header-nav {
@@ -408,8 +434,7 @@
     @media (max-width: 640px) {
       .hero { padding: 30px 5%; }
       .hero-photos img { height: 170px; }
-      .imgs-2 { grid-template-columns: 1fr; }
-      .imgs-2 img, .img-1 img { height: 220px; }
+      .section-gallery-stage { height: 240px; }
     }
   </style>
 </head>
@@ -447,10 +472,10 @@
         <button class="btn btn-gold" onclick="openM('bookM')">Book a Service Now</button>
       </div>
       <div class="hero-photos">
-        <img src="Laundry image (8).jpg" alt="Laundry">
-        <img src="Steam ironing-dry cleaningimage (5).jpg" alt="Dry Cleaning">
-        <img src="Cutting Hedges image (2).jpg" alt="Compound Cleaning">
-        <img src="Equipment sales image (6).jpg" alt="Equipment Sales">
+        <img src="Laundry image 1.jpg" alt="Laundry image 1">
+        <img src="Dry cleaning image 1.jpg" alt="Dry cleaning image 1">
+        <img src="Compound cleaning image 1.jpg" alt="Compound cleaning image 1">
+        <img src="Equipment sales image 1.jpg" alt="Equipment sales image 1">
       </div>
     </div>
   </section>
@@ -458,78 +483,57 @@
   <main id="services" class="container">
     <h2 class="section-title"><span class="hl-yellow">Our Core Services</span></h2>
 
-    <div class="card">
+    <div class="card" data-section-name="Laundry" data-photos='["Laundry image 1.jpg","Laundry image 2.jpg","Laundry image 3.jpg","Laundry image 4.jpg"]'>
       <div>
         <h3><span class="hl-yellow">Laundry</span></h3>
         <span class="badge">Garment &amp; Bedding Care</span>
         <p>Everyday clothes, duvets, blankets, bedsheets, and towels washed fresh and folded neatly with fast pickup across Ishaka-Bushenyi.</p>
         <button class="btn" onclick="book('Laundry')">Book Laundry</button>
       </div>
-      <div class="imgs-2">
-        <img src="Laundry image (4).jpg" alt="Laundry Pickup">
-        <img src="Laundry image (8).jpg" alt="Clean Duvets">
-      </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-section-name="Dry Cleaning" data-photos='["Dry cleaning image 1.jpg","Dry cleaning image 2.jpg","Dry cleaning image 3.jpg","Dry cleaning image 4.jpg"]'>
       <div>
         <h3><span class="hl-yellow">Dry Cleaning</span></h3>
         <span class="badge">Delicate &amp; Formal Wear</span>
         <p>Gentle fabric care and steam finishing for suits, wedding gowns, graduation attire, silk, and curtains without shrinking or fading.</p>
         <button class="btn" onclick="book('Dry Cleaning')">Book Dry Cleaning</button>
       </div>
-      <div class="imgs-2">
-        <img src="Steam ironing-dry cleaningimage (5).jpg" alt="Garment Steaming">
-        <img src="Steam ironing image (7).jpg" alt="Steam Output">
-      </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-section-name="Home Cleaning (& Upholstery)" data-photos='["Home cleaning image 1.jpg","Home cleaning image 2.jpg","Home cleaning image 3.jpg","Home cleaning image 4.jpg"]'>
       <div>
         <h3><span class="hl-yellow">Home Cleaning (&amp; Upholstery)</span></h3>
         <span class="badge">Indoor Deep Hygiene</span>
         <p>Floor mopping, bathroom and kitchen scrubbing, plus deep shampoo extraction for sofas, carpets, and mattresses right at your home.</p>
         <button class="btn" onclick="book('Home Cleaning (& Upholstery)')">Book Home &amp; Sofa Clean</button>
       </div>
-      <div class="img-1">
-        <img src="Uphostery image (1).jpg" alt="Home Cleaning & Upholstery">
-      </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-section-name="Compound Cleaning (& Landscaping)" data-photos='["Compound cleaning image 1.jpg","Compound cleaning image 2.jpg","Compound cleaning image 3.jpg","Compound cleaning image 4.jpg"]'>
       <div>
         <h3><span class="hl-yellow">Compound Cleaning (&amp; Landscaping)</span></h3>
         <span class="badge">Grounds &amp; Gardens</span>
         <p>Grass cutting, hedge trimming, compound sweeping, and garden care for homes, hostels, schools, and offices.</p>
         <button class="btn" onclick="book('Compound Cleaning (& Landscaping)')">Book Compound Crew</button>
       </div>
-      <div class="imgs-2">
-        <img src="Cutting Hedges image (2).jpg" alt="Hedge Trimming">
-        <img src="Mowing Image (3).jpg" alt="Lawn Care">
-      </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-section-name="Selling of Cleaning Equipment (& Materials)" data-photos='["Equipment sales image 1.jpg","Equipment sales image 2.jpg","Equipment sales image 3.jpg","Equipment sales image 4.jpg"]'>
       <div>
         <h3><span class="hl-yellow">Selling of Cleaning Equipment (&amp; Materials)</span></h3>
         <span class="badge">Machines &amp; Supplies</span>
         <p>Brand-new Hisense, LG, Samsung, and CHiQ washing machines (6kg–18kg), stacking kits, and quality cleaning detergents with countrywide delivery.</p>
         <button class="btn" onclick="book('Selling of Cleaning Equipment (&amp; Materials)')">Order Equipment</button>
       </div>
-      <div class="img-1">
-        <img src="Equipment sales image (6).jpg" alt="Washing Machine Sales">
-      </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-section-name="Repair & Installations of Equipment" data-photos='["Repair image 1.jpg","Repair image 2.jpg","Repair image 3.jpg","Repair image 4.jpg"]'>
       <div>
         <h3><span class="hl-yellow">Repair &amp; Installations of Equipment</span></h3>
         <span class="badge">Technical Support</span>
         <p>Plumbing hookups, drainage setup, diagnostics, and spare-part repairs for domestic and commercial washing machines and dryers.</p>
         <button class="btn" onclick="book('Repair & Installations of Equipment')">Request Technician</button>
-      </div>
-      <div class="img-1">
-        <img src="image.jpg" alt="Equipment Repair & Installation">
       </div>
     </div>
   </main>
@@ -637,7 +641,7 @@
         <label>Title</label>
         <input type="text" id="pTitle" required placeholder="e.g. Hostel duvet batch completed">
         <label>Image URL or filename</label>
-        <input type="text" id="pImg" value="Laundry image (4).jpg" required>
+        <input type="text" id="pImg" value="Laundry image 1.jpg" required>
         <label>Caption</label>
         <textarea id="pBody" rows="3" required placeholder="Short summary of work done..."></textarea>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
@@ -651,8 +655,8 @@
   <script>
     const POSTS_KEY = 'orashine_posts_v1';
     const defaultPosts = [
-      { title: 'Laundry & Bedding Dispatch', img: 'Laundry image (4).jpg', body: 'Freshly washed and folded student and family bedding ready for pickup.' },
-      { title: 'Compound & Landscaping Crew', img: 'Mowing Image (3).jpg', body: 'Trimmed hedges and clean grounds across Ishaka-Bushenyi.' }
+      { title: 'Laundry & Bedding Dispatch', img: 'Laundry image 1.jpg', body: 'Freshly washed and folded student and family bedding ready for pickup.' },
+      { title: 'Compound & Landscaping Crew', img: 'Compound cleaning image 1.jpg', body: 'Trimmed hedges and clean grounds across Ishaka-Bushenyi.' }
     ];
 
     function openM(id) { document.getElementById(id).classList.add('open'); }
@@ -660,6 +664,97 @@
     function book(service) {
       document.getElementById('bService').value = service;
       openM('bookM');
+    }
+
+    function initScrollGalleries() {
+      const cards = document.querySelectorAll('.card[data-photos]');
+      const timers = new WeakMap();
+
+      cards.forEach(card => {
+        let photos = [];
+        try {
+          photos = JSON.parse(card.getAttribute('data-photos') || '[]');
+        } catch (err) {
+          photos = [];
+        }
+        if (!photos.length) return;
+
+        const sectionName = card.getAttribute('data-section-name') || 'Service';
+        const gallery = document.createElement('div');
+        gallery.className = 'section-gallery';
+
+        const stage = document.createElement('div');
+        stage.className = 'section-gallery-stage';
+
+        const img = document.createElement('img');
+        img.src = photos[0];
+        img.alt = `${sectionName} image 1`;
+        img.loading = 'eager';
+        img.onerror = () => { img.alt = `${sectionName} image unavailable`; };
+        stage.appendChild(img);
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'section-gallery-dots';
+
+        const dots = photos.map((photo, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `gallery-dot${idx === 0 ? ' active' : ''}`;
+          dot.setAttribute('aria-label', `${sectionName} photo ${idx + 1}`);
+          dot.addEventListener('click', () => {
+            showIndex(idx);
+            restartTimer(idx);
+          });
+          dotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        gallery.appendChild(stage);
+        gallery.appendChild(dotsWrap);
+        card.appendChild(gallery);
+
+        let currentIndex = 0;
+
+        function showIndex(idx) {
+          currentIndex = ((idx % photos.length) + photos.length) % photos.length;
+          img.src = photos[currentIndex];
+          img.alt = `${sectionName} image ${currentIndex + 1}`;
+          dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+        }
+
+        function stopTimer() {
+          const existing = timers.get(card);
+          if (existing) {
+            clearInterval(existing);
+            timers.delete(card);
+          }
+        }
+
+        function restartTimer(startIndex = 0) {
+          stopTimer();
+          showIndex(startIndex);
+          const intervalId = setInterval(() => {
+            showIndex(currentIndex + 1);
+          }, 1000);
+          timers.set(card, intervalId);
+        }
+
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                restartTimer(0); // Always show image 1 first when scrolled into view
+              } else {
+                stopTimer();
+                showIndex(0); // Reset back to image 1 when scrolled away
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+
+        observer.observe(card);
+      });
     }
 
     function renderPosts() {
@@ -702,6 +797,7 @@
       closeM('bookM');
     }
 
+    initScrollGalleries();
     renderPosts();
   </script>
 </body>
