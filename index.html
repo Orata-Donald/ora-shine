@@ -251,10 +251,11 @@
       height: clamp(280px, 46vw, 480px);
       scroll-snap-align: start;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 8px;
-      position: relative;
+      gap: 8px;
     }
     .section-gallery-slide img {
       width: 100%;
@@ -263,13 +264,13 @@
       filter: contrast(1.03);
     }
     .img-missing-note {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: #991b1b;
       background: #fee2e2;
       border: 1px solid #fca5a5;
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
       text-align: center;
     }
     .section-gallery-footer {
@@ -747,26 +748,14 @@
       openM('bookM');
     }
 
-    function buildCandidateUrls(baseName) {
-      const raw = String(baseName || '').trim();
+    function buildCandidateUrls(baseOrFile) {
+      const raw = String(baseOrFile || '').trim();
       if (!raw) return [];
       if (/^https?:\/\//i.test(raw)) return [raw];
 
-      const hasExt = /\.(jpe?g|png|webp)$/i.test(raw);
-      const stem = hasExt ? raw.replace(/\.(jpe?g|png|webp)$/i, '').trim() : raw;
-      const withImage = /\bimage\b/i.test(stem) ? stem : stem.replace(/(\d+)$/, 'image $1');
-      const noAmp = stem.replace(/&/g, 'and');
-
-      const stems = [
-        stem,
-        stem.toLowerCase(),
-        withImage,
-        withImage.toLowerCase(),
-        noAmp,
-        noAmp.toLowerCase(),
-        stem.replace(/\s+/g, '-').toLowerCase(),
-        stem.replace(/\s+/g, '_')
-      ];
+      const hasExt = /\.(jpe?g|png|webp|gif)$/i.test(raw);
+      const stem = hasExt ? raw.replace(/\.(jpe?g|png|webp|gif)$/i, '').trim() : raw;
+      const stems = [stem, stem.toLowerCase()];
 
       const urls = [];
       const pushUrl = (p) => {
@@ -783,6 +772,11 @@
 
     function attachSmartImage(imgEl, baseOrFile, fallbackAlt, onAllFailed) {
       const candidates = buildCandidateUrls(baseOrFile);
+      if (!candidates.length) {
+        if (typeof onAllFailed === 'function') onAllFailed(baseOrFile, imgEl);
+        return;
+      }
+
       let idx = 0;
       imgEl.alt = fallbackAlt || baseOrFile;
       imgEl.onerror = () => {
@@ -791,18 +785,299 @@
           imgEl.src = candidates[idx];
         } else {
           imgEl.onerror = null;
-          if (typeof onAllFailed === 'function') onAllFailed(baseOrFile);
+          if (typeof onAllFailed === 'function') onAllFailed(baseOrFile, imgEl);
         }
       };
-      if (candidates.length) {
-        imgEl.src = candidates[0];
-      } else if (typeof onAllFailed === 'function') {
-        onAllFailed(baseOrFile);
-      }
+      imgEl.src = candidates[0];
     }
 
     function initHeroImages() {
       document.querySelectorAll('.hero-photos img[data-auto-base]').forEach(img => {
         const base = img.getAttribute('data-auto-base');
-        attachSmartImage(img, base, base, () => {
-          img.style.display = '
+        attachSmartImage(img, base, base, (_name, failedImg) => {
+          failedImg.style.opacity = '0.35';
+        });
+      });
+    }
+
+    function initScrollGalleries() {
+      const cards = document.querySelectorAll('.card[data-photo-bases]');
+      const timers = new WeakMap();
+
+      cards.forEach(card => {
+        let bases = [];
+        try {
+          bases = JSON.parse(card.getAttribute('data-photo-bases') || '[]');
+        } catch (err) {
+          bases = [];
+        }
+        if (!bases.length) return;
+
+        const sectionName = card.getAttribute('data-section-name') || 'Service';
+        const button = card.querySelector('button.btn');
+
+        const gallery = document.createElement('div');
+        gallery.className = 'section-gallery';
+
+        const track = document.createElement('div');
+        track.className = 'section-gallery-track';
+        track.setAttribute('aria-label', `${sectionName} photo gallery`);
+
+        bases.forEach((base, idx) => {
+          const slide = document.createElement('div');
+          slide.className = 'section-gallery-slide';
+
+          const img = document.createElement('img');
+          img.loading = 'eager';
+          attachSmartImage(img, base, `${sectionName} Image ${idx + 1}`, (missingName, failedImg) => {
+            failedImg.style.display = 'none';
+            if (!slide.querySelector('.img-missing-note')) {
+              const note = document.createElement('div');
+              note.className = 'img-missing-note';
+              note.textContent = `Check exact filename in GitHub: "${missingName}"`;
+              slide.appendChild(note);
+            }
+          });
+
+          slide.appendChild(img);
+          track.appendChild(slide);
+        });
+
+        const footerBar = document.createElement('div');
+        footerBar.className = 'section-gallery-footer';
+
+        const counter = document.createElement('span');
+        counter.textContent = `Photo 1 of ${bases.length} • Swipe sideways or auto-flips every 3s`;
+
+        const dotsWrap = document.createElement('div');
+        dotsWrap.className = 'section-gallery-dots';
+
+        const dots = bases.map((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `gallery-dot${idx === 0 ? ' active' : ''}`;
+          dot.setAttribute('aria-label', `${sectionName} photo ${idx + 1}`);
+          dot.addEventListener('click', () => {
+            goToIndex(idx, 'smooth');
+            restartTimer(idx);
+          });
+          dotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        footerBar.appendChild(counter);
+        footerBar.appendChild(dotsWrap);
+        gallery.appendChild(track);
+        gallery.appendChild(footerBar);
+
+        if (button) {
+          card.insertBefore(gallery, button);
+        } else {
+          card.appendChild(gallery);
+        }
+
+        let currentIndex = 0;
+        let scrollSyncId = null;
+
+        function setActiveDot(idx) {
+          currentIndex = ((idx % bases.length) + bases.length) % bases.length;
+          dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+          counter.textContent = `Photo ${currentIndex + 1} of ${bases.length} • Swipe sideways or auto-flips every 3s`;
+        }
+
+        function goToIndex(idx, behavior = 'auto') {
+          const targetIdx = ((idx % bases.length) + bases.length) % bases.length;
+          setActiveDot(targetIdx);
+          track.scrollTo({
+            left: targetIdx * track.clientWidth,
+            behavior
+          });
+        }
+
+        function stopTimer() {
+          const existing = timers.get(card);
+          if (existing) {
+            clearInterval(existing);
+            timers.delete(card);
+          }
+        }
+
+        function restartTimer(startIndex = currentIndex) {
+          stopTimer();
+          currentIndex = startIndex;
+          const intervalId = setInterval(() => {
+            const nextIdx = (currentIndex + 1) % bases.length;
+            goToIndex(nextIdx, 'smooth');
+          }, 3000);
+          timers.set(card, intervalId);
+        }
+
+        track.addEventListener('scroll', () => {
+          if (scrollSyncId) cancelAnimationFrame(scrollSyncId);
+          scrollSyncId = requestAnimationFrame(() => {
+            const slideWidth = track.clientWidth || 1;
+            const nearest = Math.round(track.scrollLeft / slideWidth);
+            if (nearest !== currentIndex && nearest >= 0 && nearest < bases.length) {
+              setActiveDot(nearest);
+            }
+          });
+        }, { passive: true });
+
+        let touchDebounce = null;
+        const resetAfterManualScroll = () => {
+          clearTimeout(touchDebounce);
+          touchDebounce = setTimeout(() => {
+            if (card.dataset.inView === 'true') {
+              restartTimer(currentIndex);
+            }
+          }, 400);
+        };
+        track.addEventListener('pointerdown', stopTimer, { passive: true });
+        track.addEventListener('pointerup', resetAfterManualScroll, { passive: true });
+        track.addEventListener('wheel', () => {
+          stopTimer();
+          resetAfterManualScroll();
+        }, { passive: true });
+
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                card.dataset.inView = 'true';
+                goToIndex(0, 'auto');
+                restartTimer(0);
+              } else {
+                card.dataset.inView = 'false';
+                stopTimer();
+                goToIndex(0, 'auto');
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+
+        observer.observe(card);
+      });
+    }
+
+    function getLocalNews() {
+      try {
+        const raw = localStorage.getItem(NEWS_KEY);
+        if (!raw) return defaultNews;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultNews;
+      } catch (e) {
+        return defaultNews;
+      }
+    }
+
+    function renderNews(items) {
+      const grid = document.getElementById('postsGrid');
+      const headline = document.getElementById('newsHeadline');
+      if (items.length) {
+        headline.textContent = `Latest Notice: ${items[0].title} — ${items[0].body}`;
+      }
+      grid.innerHTML = '';
+      items.forEach(p => {
+        const article = document.createElement('article');
+        article.className = 'post-card';
+
+        const img = document.createElement('img');
+        attachSmartImage(img, p.img || 'Laundry Image 1', p.title, (_name, failedImg) => {
+          failedImg.style.display = 'none';
+        });
+
+        const body = document.createElement('div');
+        body.className = 'post-body';
+        body.innerHTML = `
+          <div class="post-meta">
+            <span class="post-tag">${escapeHtml(p.tag || 'News')}</span>
+            <span>${escapeHtml(p.date || '')}</span>
+          </div>
+          <h4 style="margin-bottom:8px;"><span class="hl-yellow">${escapeHtml(p.title)}</span></h4>
+          <p style="font-size:13.5px;color:#475569;">${escapeHtml(p.body)}</p>
+        `;
+
+        article.appendChild(img);
+        article.appendChild(body);
+        grid.appendChild(article);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadNews() {
+      const localItems = getLocalNews();
+      renderNews(localItems);
+      try {
+        const res = await fetch('news.json', { cache: 'no-store' });
+        if (res.ok) {
+          const repoItems = await res.json();
+          if (Array.isArray(repoItems) && repoItems.length) {
+            renderNews(repoItems);
+          }
+        }
+      } catch (e) {
+        // Offline or local preview uses localStorage/defaultNews
+      }
+    }
+
+    function addPost(e) {
+      e.preventDefault();
+      const items = getLocalNews();
+      const nowLabel = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      items.unshift({
+        tag: document.getElementById('pTag').value.trim(),
+        date: nowLabel,
+        title: document.getElementById('pTitle').value.trim(),
+        img: document.getElementById('pImg').value.trim(),
+        body: document.getElementById('pBody').value.trim()
+      });
+      localStorage.setItem(NEWS_KEY, JSON.stringify(items));
+      renderNews(items);
+      e.target.reset();
+      document.getElementById('pTag').value = 'Branch News';
+      document.getElementById('pImg').value = 'Laundry Image 1.jpg';
+      closeM('adminM');
+    }
+
+    function exportNewsJson() {
+      const data = JSON.stringify(getLocalNews(), null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'news.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetNews() {
+      localStorage.removeItem(NEWS_KEY);
+      loadNews();
+    }
+
+    function submitBook(e) {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const phone = document.getElementById('bPhone').value.trim();
+      const service = document.getElementById('bService').value;
+      const notes = document.getElementById('bNotes').value.trim();
+      const text = encodeURIComponent(`Hello ORA-SHINE (U) LTD, I would like to book: ${service}\nName: ${name}\nPhone: ${phone}\nDetails: ${notes}`);
+      window.open(`https://wa.me/256782710526?text=${text}`, '_blank', 'noopener');
+      e.target.reset();
+      closeM('bookM');
+    }
+
+    initHeroImages();
+    initScrollGalleries();
+    loadNews();
+  </script>
+</body>
+</html>
