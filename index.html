@@ -22,31 +22,11 @@
     body { background: var(--bg); color: var(--ink); line-height: 1.5; }
     a { text-decoration: none; color: inherit; }
 
-    /* Top bar */
-    .topbar {
-      background: var(--navy);
-      color: var(--blue-soft);
-      font-size: 12px;
-      padding: 8px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .topbar button {
-      background: none;
-      border: none;
-      color: var(--yellow-soft);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Header: consistent across Windows & Android */
+    /* Compact Header: Logo left, ORA-SHINE + slogan right across Windows, Android & iOS */
     header {
       background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 12px 5%;
+      padding: 10px 5%;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -55,83 +35,62 @@
       max-width: 1180px;
       margin: 0 auto;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .header-top {
-      display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand-wrap {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
+      gap: 16px;
     }
     .brand-logo {
-      height: 54px;
+      height: 108px;
       width: auto;
-      border-radius: 8px;
+      max-width: 45vw;
+      border-radius: 10px;
       object-fit: contain;
+      flex-shrink: 0;
     }
-    .brand-meta h2 {
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.15;
+    .brand-right {
+      text-align: right;
+      margin-left: auto;
+    }
+    .brand-right h2 {
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--navy);
+      letter-spacing: 0.02em;
     }
     .brand-tagline {
-      font-size: 13px;
+      font-size: clamp(12px, 2.4vw, 16px);
       color: var(--blue);
       font-weight: 700;
+      margin-top: 4px;
     }
-    .brand-phone {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-top: 2px;
-    }
+
     .social-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 6px;
       flex-wrap: wrap;
     }
     .social-row a {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       background: var(--blue-soft);
-      color: var(--blue);
+      color: var(--navy);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .social-row a:hover {
-      background: var(--blue);
-      color: #fff;
+      background: var(--yellow);
+      color: var(--ink);
     }
     .social-row svg {
       width: 14px;
       height: 14px;
       fill: currentColor;
     }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-    nav a:hover { color: var(--blue); }
 
     .btn {
       background: var(--blue);
@@ -271,13 +230,40 @@
       padding: 24px;
       background: rgba(0, 0, 0, 0.14);
     }
+    .foot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #075985;
+    }
     .foot-handle {
       font-size: 16px;
       font-weight: 800;
       color: var(--yellow-soft);
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+    }
+    .foot-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
       border-bottom: 1px solid #075985;
+    }
+    .foot-nav a:hover { color: var(--yellow-soft); }
+    .foot-nav button {
+      background: none;
+      border: none;
+      color: var(--yellow-soft);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
     }
     .foot-grid {
       display: grid;
@@ -327,6 +313,7 @@
     }
 
     @media (max-width: 640px) {
+      .brand-logo { height: 84px; }
       .hero { padding: 28px 5%; }
       .hero h1 { font-size: 18px; }
       .hero-photos img { height: 125px; }
@@ -335,55 +322,15 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <span><strong>Clean Bulungi &amp; Shine!</strong> | Ishaka – Bushenyi &amp; Fort Portal</span>
-    <div>
-      <button onclick="openM('adminM')">Staff Post +</button>
-      &nbsp;|&nbsp;
-      <a href="tel:+256782710526" style="color:#fde047;font-weight:700;">Call: +256 782 710 526</a>
-    </div>
-  </div>
-
   <header>
     <div class="header-inner">
-      <div class="header-top">
-        <a href="#" class="brand-wrap">
-          <img src="Logo image (9).jpg" alt="ORA-SHINE Logo" class="brand-logo" onerror="this.style.display='none'">
-          <div class="brand-meta">
-            <h2>ORA-SHINE (U) LTD</h2>
-            <div class="brand-tagline">Clean Bulungi &amp; Shine!</div>
-            <a href="tel:+256782710526" class="brand-phone">+256 782 710 526</a>
-            <div class="social-row" aria-label="Social media links">
-              <a href="https://wa.me/256782710526" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
-                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.7-1.3 1.3-1.8 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.2.5.2.6.4.1.2.1.8-.1 1.5z"/></svg>
-              </a>
-              <a href="https://x.com" target="_blank" rel="noopener" title="X (formerly Twitter)" aria-label="X">
-                <svg viewBox="0 0 24 24"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.4l4.4 5.8L18.2 2zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3z"/></svg>
-              </a>
-              <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
-                <svg viewBox="0 0 24 24"><path d="M19.6 6.4a4.8 4.8 0 0 1-3-1.1V15a6.5 6.5 0 1 1-5.6-6.4v3.4a3.1 3.1 0 1 0 2.2 3V2h3.4a4.8 4.8 0 0 0 3 4.4z"/></svg>
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
-                <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.6v2.9H7.5v4H10V22h4v-8.5z"/></svg>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24"><path d="M6.9 8.5H3.6V20h3.3V8.5zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V20h3.3v-6.1c0-1.6.3-3.2 2.3-3.2s2 1.8 2 3.3V20h3.3v-6.9z"/></svg>
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
-                <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>
-              </a>
-            </div>
-          </div>
-        </a>
+      <a href="#" class="brand-logo-link">
+        <img src="Logo image (9).jpg" alt="ORA-SHINE Logo" class="brand-logo" onerror="this.style.display='none'">
+      </a>
+      <div class="brand-right">
+        <h2>ORA-SHINE</h2>
+        <div class="brand-tagline">Clean Bulungi &amp; Shine!</div>
       </div>
-
-      <nav>
-        <a href="#">Home</a>
-        <a href="#services">Our Services</a>
-        <a href="#updates">Latest Work</a>
-        <a href="#contact">Contact Us</a>
-        <button class="btn" onclick="openM('bookM')">Book Service</button>
-      </nav>
     </div>
   </header>
 
@@ -463,7 +410,7 @@
         <h3><span class="hl-yellow">Selling of Cleaning Equipment (&amp; Materials)</span></h3>
         <span class="badge">Machines &amp; Supplies</span>
         <p>Brand-new Hisense, LG, Samsung, and CHiQ washing machines (6kg–18kg), stacking kits, and quality cleaning detergents with countrywide delivery.</p>
-        <button class="btn" onclick="book('Selling of Cleaning Equipment (& Materials)')">Order Equipment</button>
+        <button class="btn" onclick="book('Selling of Cleaning Equipment (&amp; Materials)')">Order Equipment</button>
       </div>
       <div class="img-1">
         <img src="Equipment sales image (6).jpg" alt="Washing Machine Sales">
@@ -495,7 +442,39 @@
 
   <footer id="contact">
     <div class="foot-box">
-      <div class="foot-handle">@ ORA-SHINE (U) LTD</div>
+      <div class="foot-top">
+        <div class="foot-handle">@ ORA-SHINE (U) LTD</div>
+        <div class="social-row" aria-label="Social media links">
+          <a href="https://wa.me/256782710526" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.7-1.3 1.3-1.8 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.2.5.2.6.4.1.2.1.8-.1 1.5z"/></svg>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener" title="X (formerly Twitter)" aria-label="X">
+            <svg viewBox="0 0 24 24"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.4l4.4 5.8L18.2 2zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3z"/></svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.6 6.4a4.8 4.8 0 0 1-3-1.1V15a6.5 6.5 0 1 1-5.6-6.4v3.4a3.1 3.1 0 1 0 2.2 3V2h3.4a4.8 4.8 0 0 0 3 4.4z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.6v2.9H7.5v4H10V22h4v-8.5z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M6.9 8.5H3.6V20h3.3V8.5zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V20h3.3v-6.1c0-1.6.3-3.2 2.3-3.2s2 1.8 2 3.3V20h3.3v-6.9z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#">Home</a>
+        <a href="#services">Our Services</a>
+        <a href="#updates">Latest Work</a>
+        <a href="#contact">Contact Us</a>
+        <button type="button" onclick="openM('bookM')">Book Service</button>
+        <button type="button" onclick="openM('adminM')">Staff Post +</button>
+      </nav>
+
       <div class="foot-grid">
         <div>
           <div class="foot-label">Locations</div>
