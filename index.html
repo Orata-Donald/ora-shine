@@ -22,11 +22,11 @@
     body { background: var(--bg); color: var(--ink); line-height: 1.5; }
     a { text-decoration: none; color: inherit; }
 
-    /* Compact Header: Logo left, ORA-SHINE + slogan right across Windows, Android & iOS */
+    /* Compact Header: same height, logo mark scaled ~2x+ via multiply blend, nav restored */
     header {
       background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 10px 5%;
+      padding: 8px 5%;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -38,32 +38,62 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      min-height: 64px;
+      max-height: 78px;
+      overflow: visible;
     }
-    .brand-logo {
-      height: 108px;
-      width: auto;
-      max-width: 45vw;
-      border-radius: 10px;
-      object-fit: contain;
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 2px;
       flex-shrink: 0;
     }
-    .brand-right {
-      text-align: right;
-      margin-left: auto;
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      overflow: visible;
+      flex-shrink: 0;
     }
-    .brand-right h2 {
-      font-size: clamp(20px, 4vw, 32px);
+    .brand-logo {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+      transform: scale(2.15);
+      transform-origin: center center;
+      mix-blend-mode: multiply;
+      filter: contrast(1.18);
+      pointer-events: none;
+    }
+    .brand-text {
+      text-align: right;
+      margin-left: 18px; /* ~2-3 spaces next to the visually expanded mark */
+      line-height: 1.08;
+    }
+    .brand-text h2 {
+      font-size: clamp(17px, 2.4vw, 24px);
       font-weight: 900;
-      line-height: 1.1;
       color: var(--navy);
       letter-spacing: 0.02em;
     }
     .brand-tagline {
-      font-size: clamp(12px, 2.4vw, 16px);
+      font-size: clamp(11px, 1.5vw, 13px);
       color: var(--blue);
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 2px;
     }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .header-nav a:hover { color: var(--blue); }
 
     .social-row {
       display: flex;
@@ -96,7 +126,7 @@
       background: var(--blue);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
@@ -233,7 +263,7 @@
     .foot-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
       gap: 14px;
       margin-bottom: 16px;
@@ -244,6 +274,18 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--yellow-soft);
+    }
+    .follow-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .follow-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow-soft);
+      letter-spacing: 0.02em;
     }
     .foot-nav {
       display: flex;
@@ -312,8 +354,32 @@
       font-size: 14px;
     }
 
+    @media (max-width: 820px) {
+      .header-inner {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .header-nav {
+        gap: 8px;
+        font-size: 11.5px;
+      }
+      .header-nav .btn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+      .brand-logo-wrap {
+        width: 44px;
+        height: 44px;
+      }
+      .brand-logo {
+        height: 42px;
+        transform: scale(2.1);
+      }
+      .brand-text {
+        margin-left: 12px;
+      }
+    }
     @media (max-width: 640px) {
-      .brand-logo { height: 84px; }
       .hero { padding: 28px 5%; }
       .hero h1 { font-size: 18px; }
       .hero-photos img { height: 125px; }
@@ -324,13 +390,23 @@
 <body>
   <header>
     <div class="header-inner">
-      <a href="#" class="brand-logo-link">
-        <img src="Logo image (9).jpg" alt="ORA-SHINE Logo" class="brand-logo" onerror="this.style.display='none'">
-      </a>
-      <div class="brand-right">
-        <h2>ORA-SHINE</h2>
-        <div class="brand-tagline">Clean Bulungi &amp; Shine!</div>
+      <div class="brand-cluster">
+        <a href="#" class="brand-logo-wrap" aria-label="ORA-SHINE Home">
+          <img src="Logo image (9).jpg" alt="ORA-SHINE Logo" class="brand-logo" onerror="this.style.display='none'">
+        </a>
+        <div class="brand-text">
+          <h2>ORA-SHINE</h2>
+          <div class="brand-tagline">Clean Bulungi &amp; Shine!</div>
+        </div>
       </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#">Home</a>
+        <a href="#services">Our Services</a>
+        <a href="#updates">Latest Work</a>
+        <a href="#contact">Contact Us</a>
+        <button type="button" class="btn" onclick="openM('bookM')">Book Service</button>
+      </nav>
     </div>
   </header>
 
@@ -444,25 +520,28 @@
     <div class="foot-box">
       <div class="foot-top">
         <div class="foot-handle">@ ORA-SHINE (U) LTD</div>
-        <div class="social-row" aria-label="Social media links">
-          <a href="https://wa.me/256782710526" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.7-1.3 1.3-1.8 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.2.5.2.6.4.1.2.1.8-.1 1.5z"/></svg>
-          </a>
-          <a href="https://x.com" target="_blank" rel="noopener" title="X (formerly Twitter)" aria-label="X">
-            <svg viewBox="0 0 24 24"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.4l4.4 5.8L18.2 2zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3z"/></svg>
-          </a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
-            <svg viewBox="0 0 24 24"><path d="M19.6 6.4a4.8 4.8 0 0 1-3-1.1V15a6.5 6.5 0 1 1-5.6-6.4v3.4a3.1 3.1 0 1 0 2.2 3V2h3.4a4.8 4.8 0 0 0 3 4.4z"/></svg>
-          </a>
-          <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.6v2.9H7.5v4H10V22h4v-8.5z"/></svg>
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24"><path d="M6.9 8.5H3.6V20h3.3V8.5zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V20h3.3v-6.1c0-1.6.3-3.2 2.3-3.2s2 1.8 2 3.3V20h3.3v-6.9z"/></svg>
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
-            <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>
-          </a>
+        <div class="follow-wrap">
+          <div class="follow-label">Follow us on:</div>
+          <div class="social-row" aria-label="Social media links">
+            <a href="https://wa.me/256782710526" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.7-1.3 1.3-1.8 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.2.5.2.6.4.1.2.1.8-.1 1.5z"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" title="X (formerly Twitter)" aria-label="X">
+              <svg viewBox="0 0 24 24"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.4L2 2h6.4l4.4 5.8L18.2 2zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3z"/></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M19.6 6.4a4.8 4.8 0 0 1-3-1.1V15a6.5 6.5 0 1 1-5.6-6.4v3.4a3.1 3.1 0 1 0 2.2 3V2h3.4a4.8 4.8 0 0 0 3 4.4z"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.6v2.9H7.5v4H10V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M6.9 8.5H3.6V20h3.3V8.5zM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V20h3.3v-6.1c0-1.6.3-3.2 2.3-3.2s2 1.8 2 3.3V20h3.3v-6.9z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -478,7 +557,7 @@
       <div class="foot-grid">
         <div>
           <div class="foot-label">Locations</div>
-          <p>Ishaka Branch – Bassajja</p>
+          <p>Ishaka-Bushenyi Branch @ Bassajja Next to Chassy Supermarket along Mbarara-Kasese Highway</p>
           <p>Fort Portal Branch – Kagote</p>
         </div>
         <div>
@@ -513,7 +592,7 @@
           <option>Repair &amp; Installations of Equipment</option>
         </select>
         <label>Details / Location</label>
-        <textarea id="bNotes" rows="3" placeholder="Branch (Ishaka or Fort Portal), pickup address, items..."></textarea>
+        <textarea id="bNotes" rows="3" placeholder="Branch (Ishaka-Bushenyi or Fort Portal), pickup address, items..."></textarea>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
           <button type="button" class="btn" style="background:#64748b;" onclick="closeM('bookM')">Cancel</button>
           <button type="submit" class="btn">Send Booking</button>
