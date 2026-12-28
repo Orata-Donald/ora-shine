@@ -19,27 +19,32 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--ink); line-height: 1.5; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.55; }
     a { text-decoration: none; color: inherit; }
 
-    /* Compact Header: same height, logo mark scaled ~2x+ via multiply blend, nav restored */
+    /* Header: Logo + ORA-SHINE / slogan on top, nav directly below */
     header {
       background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 8px 5%;
+      padding: 10px 5% 12px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      min-height: 64px;
-      max-height: 78px;
+      gap: 12px;
+      min-height: 62px;
+      max-height: 76px;
       overflow: visible;
     }
     .brand-cluster {
@@ -69,17 +74,17 @@
     }
     .brand-text {
       text-align: right;
-      margin-left: 18px; /* ~2-3 spaces next to the visually expanded mark */
+      margin-left: 18px;
       line-height: 1.08;
     }
     .brand-text h2 {
-      font-size: clamp(17px, 2.4vw, 24px);
+      font-size: clamp(18px, 2.4vw, 25px);
       font-weight: 900;
       color: var(--navy);
       letter-spacing: 0.02em;
     }
     .brand-tagline {
-      font-size: clamp(11px, 1.5vw, 13px);
+      font-size: clamp(11.5px, 1.5vw, 13.5px);
       color: var(--blue);
       font-weight: 700;
       margin-top: 2px;
@@ -88,10 +93,12 @@
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
     .header-nav a:hover { color: var(--blue); }
 
@@ -126,7 +133,7 @@
       background: var(--blue);
       color: #fff;
       border: none;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
@@ -140,11 +147,10 @@
       box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
     }
 
-    /* Uniform yellow highlight for section headings */
     .hl-yellow {
       background: var(--yellow);
       color: var(--ink);
-      padding: 2px 10px;
+      padding: 3px 11px;
       border-radius: 6px;
       font-weight: 800;
       display: inline-block;
@@ -154,74 +160,83 @@
     .hero {
       background: var(--blue);
       color: #fff;
-      padding: 40px 5%;
+      padding: 48px 5%;
     }
     .hero-inner {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
       align-items: center;
     }
     .hero h1 {
-      font-size: 22px;
-      line-height: 1.4;
-      margin-bottom: 20px;
+      font-size: clamp(20px, 2.3vw, 26px);
+      line-height: 1.45;
+      margin-bottom: 24px;
       font-weight: 700;
     }
     .hero-photos {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 14px;
     }
     .hero-photos img {
       width: 100%;
-      height: 165px;
-      object-fit: cover;
+      height: 240px;
+      object-fit: contain;
+      background: #004e6b;
       border-radius: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      background: #005a7a;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 6px;
     }
 
-    /* Services */
-    .container { max-width: 1180px; margin: 0 auto; padding: 44px 5%; }
+    /* Larger Services Sections */
+    .container { max-width: 1280px; margin: 0 auto; padding: 52px 5%; }
     .section-title {
-      font-size: 28px;
-      margin-bottom: 24px;
+      font-size: 32px;
+      margin-bottom: 28px;
     }
     .card {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 24px;
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 32px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: minmax(290px, 1fr) minmax(360px, 1.45fr);
+      gap: 28px;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
-    .card h3 { font-size: 22px; margin: 0 0 10px; }
+    .card h3 { font-size: 25px; margin: 0 0 12px; }
     .badge {
       display: inline-block;
       background: var(--blue-soft);
       color: var(--blue);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 99px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       text-transform: uppercase;
     }
-    .card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-    .imgs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
+
+    .imgs-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
     .imgs-2 img, .img-1 img {
       width: 100%;
-      height: 210px;
-      object-fit: cover;
+      height: 320px;
+      object-fit: contain;
+      background: #f1f5f9;
       border-radius: 14px;
       border: 1px solid var(--border);
+      padding: 6px;
+      filter: contrast(1.03);
     }
 
     /* Updates */
@@ -232,28 +247,34 @@
     }
     .posts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
       margin-top: 24px;
     }
     .post-card {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
     }
-    .post-card img { width: 100%; height: 180px; object-fit: cover; }
-    .post-body { padding: 16px; }
+    .post-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      background: #f1f5f9;
+      padding: 6px;
+    }
+    .post-body { padding: 18px; }
 
     /* Footer */
     footer {
       background: var(--navy);
       color: var(--blue-soft);
-      padding: 36px 5% 22px;
-      font-size: 13px;
+      padding: 38px 5% 24px;
+      font-size: 13.5px;
     }
     .foot-box {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
       border: 1px solid #075985;
       border-radius: 16px;
@@ -354,18 +375,23 @@
       font-size: 14px;
     }
 
-    @media (max-width: 820px) {
-      .header-inner {
-        flex-wrap: nowrap;
-        gap: 8px;
+    @media (max-width: 900px) {
+      .card {
+        grid-template-columns: 1fr;
+        padding: 22px;
       }
+      .imgs-2 img, .img-1 img {
+        height: 240px;
+      }
+    }
+    @media (max-width: 820px) {
       .header-nav {
-        gap: 8px;
-        font-size: 11.5px;
+        gap: 10px;
+        font-size: 12px;
       }
       .header-nav .btn {
-        padding: 6px 10px;
-        font-size: 11.5px;
+        padding: 7px 12px;
+        font-size: 12px;
       }
       .brand-logo-wrap {
         width: 44px;
@@ -380,23 +406,25 @@
       }
     }
     @media (max-width: 640px) {
-      .hero { padding: 28px 5%; }
-      .hero h1 { font-size: 18px; }
-      .hero-photos img { height: 125px; }
-      .imgs-2 img, .img-1 img { height: 170px; }
+      .hero { padding: 30px 5%; }
+      .hero-photos img { height: 170px; }
+      .imgs-2 { grid-template-columns: 1fr; }
+      .imgs-2 img, .img-1 img { height: 220px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand-cluster">
-        <a href="#" class="brand-logo-wrap" aria-label="ORA-SHINE Home">
-          <img src="Logo image (9).jpg" alt="ORA-SHINE Logo" class="brand-logo" onerror="this.style.display='none'">
-        </a>
-        <div class="brand-text">
-          <h2>ORA-SHINE</h2>
-          <div class="brand-tagline">Clean Bulungi &amp; Shine!</div>
+      <div class="header-top">
+        <div class="brand-cluster">
+          <a href="#" class="brand-logo-wrap" aria-label="ORA-SHINE Home">
+            <img src="Logo image (9).jpg" alt="ORA-SHINE Logo" class="brand-logo" onerror="this.style.display='none'">
+          </a>
+          <div class="brand-text">
+            <h2>ORA-SHINE</h2>
+            <div class="brand-tagline">Clean Bulungi &amp; Shine!</div>
+          </div>
         </div>
       </div>
 
