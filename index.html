@@ -519,7 +519,7 @@
       <div class="hero-photos">
         <img data-photo-key="Laundry 1" alt="Laundry 1">
         <img data-photo-key="Dry Cleaning 1" alt="Dry Cleaning 1">
-        <img data-photo-key="Compound Cleaning (& Land scaping) 1" alt="Compound Cleaning (& Land scaping) 1">
+        <img data-photo-key="1.png" alt="Compound Cleaning 1.png">
         <img data-photo-key="Pick up & Delivery.1" alt="Pick up & Delivery.1">
       </div>
     </div>
@@ -549,7 +549,7 @@
       <button type="button" class="btn" onclick="book('Home Cleaning (& Upholstery)')">Book Home &amp; Sofa Clean</button>
     </div>
 
-    <div class="card" data-section-name="Compound Cleaning (& Landscaping)" data-photo-keys='["Compound Cleaning (& Land scaping) 1","Compound Cleaning (& Land scaping) 2","Compound Cleaning (& Land scaping) 3","Compound Cleaning (& Land scaping) 4"]'>
+    <div class="card" data-section-name="Compound Cleaning (& Landscaping)" data-photo-keys='["1.png","2.jpg","3.webp","4.png"]'>
       <h3><span class="hl-yellow">Compound Cleaning (&amp; Landscaping)</span></h3>
       <span class="badge">Grounds &amp; Gardens</span>
       <p class="card-desc">Grass cutting, hedge trimming, compound sweeping, and garden care for homes, hostels, schools, and offices.</p>
@@ -705,7 +705,7 @@
   </div>
 
   <script>
-    const NEWS_KEY = 'orashine_news_v5';
+    const NEWS_KEY = 'orashine_news_v6';
     const AUTO_FLIP_MS = 2000;
     const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.jfif', '.JPG', '.JPEG', '.PNG', '.WEBP', '.JFIF'];
     const FOLDERS = ['', 'images/', 'img/', 'assets/', 'photos/'];
@@ -724,10 +724,14 @@
       'Home Cleaning (& Upholstery) 2': 'Home Cleaning (& Upholstery) 2',
       'Home Cleaning (& Upholstery) 3': 'Home Cleaning (& Upholstery) 3',
       'Home Cleaning (& Upholstery) 4': 'Home Cleaning (& Upholstery) 4',
-      'Compound Cleaning (& Land scaping) 1': 'Compound Cleaning (& Land scaping) 1',
-      'Compound Cleaning (& Land scaping) 2': 'Compound Cleaning (& Land scaping) 2',
-      'Compound Cleaning (& Land scaping) 3': 'Compound Cleaning (& Land scaping) 3',
-      'Compound Cleaning (& Land scaping) 4': 'Compound Cleaning (& Land scaping) 4',
+      '1.png': '1.png',
+      '2.jpg': '2.jpg',
+      '3.webp': '3.webp',
+      '4.png': '4.png',
+      'Compound Cleaning (& Land scaping) 1': '1.png',
+      'Compound Cleaning (& Land scaping) 2': '2.jpg',
+      'Compound Cleaning (& Land scaping) 3': '3.webp',
+      'Compound Cleaning (& Land scaping) 4': '4.png',
       '1. Selling of Cleaning Equipment (& Materials)': '1. Selling of Cleaning Equipment (& Materials)',
       '2. Selling of Cleaning Equipment (& Materials)': '2. Selling of Cleaning Equipment (& Materials)',
       '3. Selling of Cleaning Equipment (& Materials)': '3. Selling of Cleaning Equipment (& Materials)',
@@ -799,17 +803,6 @@
       if (raw === '0. Our Logo') {
         variants.add('Logo image (9)');
         variants.add('IMAGE O. Logo');
-      }
-
-      const compoundMatch = stem.match(/^Compound Cleaning.*?\b([1-4])$/i);
-      if (compoundMatch) {
-        const n = compoundMatch[1];
-        variants.add(`Compound Cleaning (& Landscaping) ${n}`);
-        variants.add(`Compound Cleaning (& Land scaping) ${n}`);
-        variants.add(`Compound Cleaning and Landscaping ${n}`);
-        variants.add(`Compound Cleaning & Landscaping ${n}`);
-        variants.add(`Compound Cleaning ${n}`);
-        variants.add(`Landscaping ${n}`);
       }
 
       const urls = [];
