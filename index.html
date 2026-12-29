@@ -273,6 +273,10 @@
       border-radius: 8px;
       text-align: center;
     }
+    .img-missing-note a {
+      text-decoration: underline;
+      color: #7f1d1d;
+    }
     .section-gallery-footer {
       display: flex;
       justify-content: space-between;
@@ -721,9 +725,14 @@
   </div>
 
   <script>
+    // Optional: set GITHUB_OWNER and GITHUB_REPO to auto-match files even inside subfolders
+    const GITHUB_OWNER = '';
+    const GITHUB_REPO = '';
+    const GITHUB_BRANCH = 'main';
+
     const NEWS_KEY = 'orashine_news_v2';
     const AUTO_FLIP_MS = 2000;
-    const IMAGE_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'];
+    const IMAGE_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.jfif', '.JPG', '.JPEG', '.PNG', '.WEBP', '.JFIF'];
 
     const defaultNews = [
       {
@@ -742,6 +751,54 @@
       }
     ];
 
+    let repoFileMap = null;
+
+    function normKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\.(jpe?g|png|webp|gif|jfif)$/i, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    async function loadRepoFileMap() {
+      if (!GITHUB_OWNER || !GITHUB_REPO) return;
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        const map = new Map();
+        (data.tree || []).forEach(item => {
+          if (item.type === 'blob' && /\.(jpe?g|png|webp|gif|jfif)$/i.test(item.path)) {
+            const fileName = item.path.split('/').pop();
+            map.set(normKey(fileName), item.path);
+          }
+        });
+        repoFileMap = map;
+      } catch (_) {
+        // Offline or private repo falls back to direct paths
+      }
+    }
+
+    function resolveFromRepo(baseOrFile) {
+      if (!repoFileMap) return null;
+      const key = normKey(baseOrFile);
+      if (repoFileMap.has(key)) return repoFileMap.get(key);
+      for (const [k, path] of repoFileMap.entries()) {
+        if (k.includes(key) || key.includes(k)) return path;
+      }
+      return null;
+    }
+
+    function encodePathSafely(path) {
+      if (/^https?:\/\//i.test(path)) return path;
+      return path
+        .split('/')
+        .map(seg => encodeURIComponent(decodeURIComponent(seg)))
+        .join('/');
+    }
+
     function openM(id) { document.getElementById(id).classList.add('open'); }
     function closeM(id) { document.getElementById(id).classList.remove('open'); }
     function book(service) {
@@ -754,19 +811,22 @@
       if (!raw) return [];
       if (/^https?:\/\//i.test(raw)) return [raw];
 
-      const hasExt = /\.(jpe?g|png|webp|gif)$/i.test(raw);
-      const stem = hasExt ? raw.replace(/\.(jpe?g|png|webp|gif)$/i, '').trim() : raw;
-      const stems = [stem, stem.toLowerCase()];
-
       const urls = [];
-      const pushUrl = (p) => {
-        const enc = encodeURI(p);
+      const add = (p) => {
+        const enc = encodePathSafely(p);
         if (!urls.includes(enc)) urls.push(enc);
       };
 
-      if (hasExt) pushUrl(raw);
+      const repoMatch = resolveFromRepo(raw);
+      if (repoMatch) add(repoMatch);
+
+      const hasExt = /\.(jpe?g|png|webp|gif|jfif)$/i.test(raw);
+      const stem = hasExt ? raw.replace(/\.(jpe?g|png|webp|gif|jfif)$/i, '').trim() : raw;
+      const stems = [stem, stem.toLowerCase()];
+
+      if (hasExt) add(raw);
       [...new Set(stems)].forEach(s => {
-        IMAGE_EXTS.forEach(ext => pushUrl(`${s}${ext}`));
+        IMAGE_EXTS.forEach(ext => add(`${s}${ext}`));
       });
       return urls;
     }
@@ -774,7 +834,7 @@
     function attachSmartImage(imgEl, baseOrFile, fallbackAlt, onAllFailed) {
       const candidates = buildCandidateUrls(baseOrFile);
       if (!candidates.length) {
-        if (typeof onAllFailed === 'function') onAllFailed(baseOrFile, imgEl);
+        if (typeof onAllFailed === 'function') onAllFailed(baseOrFile, imgEl, '');
         return;
       }
 
@@ -786,7 +846,7 @@
           imgEl.src = candidates[idx];
         } else {
           imgEl.onerror = null;
-          if (typeof onAllFailed === 'function') onAllFailed(baseOrFile, imgEl);
+          if (typeof onAllFailed === 'function') onAllFailed(baseOrFile, imgEl, candidates[0]);
         }
       };
       imgEl.src = candidates[0];
@@ -796,7 +856,7 @@
       document.querySelectorAll('img[data-auto-base]').forEach(img => {
         const base = img.getAttribute('data-auto-base');
         attachSmartImage(img, base, base, (_name, failedImg) => {
-          failedImg.style.opacity = '0.35';
+          failedImg.style.opacity = '0.45';
         });
       });
     }
@@ -830,12 +890,13 @@
 
           const img = document.createElement('img');
           img.loading = 'eager';
-          attachSmartImage(img, base, `${sectionName} Image ${idx + 1}`, (missingName, failedImg) => {
-            failedImg.style.display = 'none';
+          attachSmartImage(img, base, `${sectionName} Image ${idx + 1}`, (missingName, failedImg, testUrl) => {
+            failedImg.style.opacity = '0.25';
             if (!slide.querySelector('.img-missing-note')) {
               const note = document.createElement('div');
               note.className = 'img-missing-note';
-              note.textContent = `Check exact filename in GitHub: "${missingName}"`;
+              const safeHref = encodePathSafely(`${missingName}.jpg`);
+              note.innerHTML = `Not found in repo: "${escapeHtml(missingName)}" — <a href="${testUrl || safeHref}" target="_blank" rel="noopener">test URL</a>`;
               slide.appendChild(note);
             }
           });
@@ -985,7 +1046,7 @@
 
         const img = document.createElement('img');
         attachSmartImage(img, p.img || 'Laundry Image 1', p.title, (_name, failedImg) => {
-          failedImg.style.display = 'none';
+          failedImg.style.opacity = '0.35';
         });
 
         const body = document.createElement('div');
@@ -1076,9 +1137,12 @@
       closeM('bookM');
     }
 
-    initBrandAndHeroImages();
-    initScrollGalleries();
-    loadNews();
+    (async function boot() {
+      await loadRepoFileMap();
+      initBrandAndHeroImages();
+      initScrollGalleries();
+      loadNews();
+    })();
   </script>
 </body>
 </html>
