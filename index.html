@@ -705,12 +705,11 @@
   </div>
 
   <script>
-    const NEWS_KEY = 'orashine_news_v4';
+    const NEWS_KEY = 'orashine_news_v5';
     const AUTO_FLIP_MS = 2000;
     const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.jfif', '.JPG', '.JPEG', '.PNG', '.WEBP', '.JFIF'];
     const FOLDERS = ['', 'images/', 'img/', 'assets/', 'photos/'];
 
-    // Exact requested image map (update values to full URLs or subfolders if needed)
     const IMAGE_MANIFEST = {
       '0. Our Logo': '0. Our Logo',
       'Laundry 1': 'Laundry 1',
@@ -800,6 +799,17 @@
       if (raw === '0. Our Logo') {
         variants.add('Logo image (9)');
         variants.add('IMAGE O. Logo');
+      }
+
+      const compoundMatch = stem.match(/^Compound Cleaning.*?\b([1-4])$/i);
+      if (compoundMatch) {
+        const n = compoundMatch[1];
+        variants.add(`Compound Cleaning (& Landscaping) ${n}`);
+        variants.add(`Compound Cleaning (& Land scaping) ${n}`);
+        variants.add(`Compound Cleaning and Landscaping ${n}`);
+        variants.add(`Compound Cleaning & Landscaping ${n}`);
+        variants.add(`Compound Cleaning ${n}`);
+        variants.add(`Landscaping ${n}`);
       }
 
       const urls = [];
