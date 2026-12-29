@@ -505,7 +505,7 @@
       <div class="header-top">
         <div class="brand-cluster">
           <a href="#" class="brand-logo-wrap" aria-label="ORA-SHINE Home">
-            <img src="Logo image (9).jpg" alt="ORA-SHINE Logo" class="brand-logo" onerror="this.style.display='none'">
+            <img data-auto-base="Logo image (9)" alt="ORA-SHINE Logo" class="brand-logo">
           </a>
           <div class="brand-text">
             <h2>ORA-SHINE</h2>
@@ -722,6 +722,7 @@
 
   <script>
     const NEWS_KEY = 'orashine_news_v2';
+    const AUTO_FLIP_MS = 2000;
     const IMAGE_EXTS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG', '.WEBP'];
 
     const defaultNews = [
@@ -791,8 +792,8 @@
       imgEl.src = candidates[0];
     }
 
-    function initHeroImages() {
-      document.querySelectorAll('.hero-photos img[data-auto-base]').forEach(img => {
+    function initBrandAndHeroImages() {
+      document.querySelectorAll('img[data-auto-base]').forEach(img => {
         const base = img.getAttribute('data-auto-base');
         attachSmartImage(img, base, base, (_name, failedImg) => {
           failedImg.style.opacity = '0.35';
@@ -847,7 +848,7 @@
         footerBar.className = 'section-gallery-footer';
 
         const counter = document.createElement('span');
-        counter.textContent = `Photo 1 of ${bases.length} • Swipe sideways or auto-flips every 3s`;
+        counter.textContent = `Photo 1 of ${bases.length} • Swipe sideways or auto-flips every 2s`;
 
         const dotsWrap = document.createElement('div');
         dotsWrap.className = 'section-gallery-dots';
@@ -882,7 +883,7 @@
         function setActiveDot(idx) {
           currentIndex = ((idx % bases.length) + bases.length) % bases.length;
           dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-          counter.textContent = `Photo ${currentIndex + 1} of ${bases.length} • Swipe sideways or auto-flips every 3s`;
+          counter.textContent = `Photo ${currentIndex + 1} of ${bases.length} • Swipe sideways or auto-flips every 2s`;
         }
 
         function goToIndex(idx, behavior = 'auto') {
@@ -908,7 +909,7 @@
           const intervalId = setInterval(() => {
             const nextIdx = (currentIndex + 1) % bases.length;
             goToIndex(nextIdx, 'smooth');
-          }, 3000);
+          }, AUTO_FLIP_MS);
           timers.set(card, intervalId);
         }
 
@@ -1075,7 +1076,7 @@
       closeM('bookM');
     }
 
-    initHeroImages();
+    initBrandAndHeroImages();
     initScrollGalleries();
     loadNews();
   </script>
