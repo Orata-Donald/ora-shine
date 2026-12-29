@@ -489,7 +489,7 @@
       <div class="header-top">
         <div class="brand-cluster">
           <a href="#" class="brand-logo-wrap" aria-label="ORA-SHINE Home">
-            <img data-photo-key="logo" alt="ORA-SHINE Logo" class="brand-logo">
+            <img data-photo-key="0. Our Logo" alt="0. Our Logo" class="brand-logo">
           </a>
           <div class="brand-text">
             <h2>ORA-SHINE</h2>
@@ -520,7 +520,7 @@
         <img data-photo-key="Laundry 1" alt="Laundry 1">
         <img data-photo-key="Dry Cleaning 1" alt="Dry Cleaning 1">
         <img data-photo-key="Compound Cleaning (& Land scaping) 1" alt="Compound Cleaning (& Land scaping) 1">
-        <img data-photo-key="Pick up & Delivery 1" alt="Pick up & Delivery 1">
+        <img data-photo-key="Pick up & Delivery.1" alt="Pick up & Delivery.1">
       </div>
     </div>
   </section>
@@ -556,21 +556,21 @@
       <button type="button" class="btn" onclick="book('Compound Cleaning (& Landscaping)')">Book Compound Crew</button>
     </div>
 
-    <div class="card" data-section-name="Selling of Cleaning Equipment (& Materials)" data-photo-keys='["1. seliing of Cleaning equipment (& Materials)","2. seliing of Cleaning equipment (& Materials)","3. seliing of Cleaning equipment (& Materials)","4. seliing of Cleaning equipment (& Materials)"]'>
+    <div class="card" data-section-name="Selling of Cleaning Equipment (& Materials)" data-photo-keys='["1. Selling of Cleaning Equipment (& Materials)","2. Selling of Cleaning Equipment (& Materials)","3. Selling of Cleaning Equipment (& Materials)","4. Selling of Cleaning Equipment (& Materials)"]'>
       <h3><span class="hl-yellow">Selling of Cleaning Equipment (&amp; Materials)</span></h3>
       <span class="badge">Machines &amp; Supplies</span>
       <p class="card-desc">Brand-new Hisense, LG, Samsung, and CHiQ washing machines (6kg–18kg), stacking kits, and quality cleaning detergents with countrywide delivery.</p>
       <button type="button" class="btn" onclick="book('Selling of Cleaning Equipment (& Materials)')">Order Equipment</button>
     </div>
 
-    <div class="card" data-section-name="Repair & Installations of Equipment" data-photo-keys='["REPAIR OF LAUNDRY EQUIPMENT 1","REPAIR OF LAUNDRY EQUIPMENT 2","REPAIR OF LAUNDRY EQUIPMENT 3","REPAIR OF LAUNDRY EQUIPMENT 4"]'>
+    <div class="card" data-section-name="Repair & Installations of Equipment" data-photo-keys='["REPAIR OF LAUNDRY EQUIPMENT. 1","REPAIR OF LAUNDRY EQUIPMENT. 2","REPAIR OF LAUNDRY EQUIPMENT. 3","REPAIR OF LAUNDRY EQUIPMENT. 4"]'>
       <h3><span class="hl-yellow">Repair &amp; Installations of Equipment</span></h3>
       <span class="badge">Technical Support</span>
       <p class="card-desc">Plumbing hookups, drainage setup, diagnostics, and spare-part repairs for domestic and commercial washing machines and dryers.</p>
       <button type="button" class="btn" onclick="book('Repair & Installations of Equipment')">Request Technician</button>
     </div>
 
-    <div class="card" data-section-name="Deliver & Pick up" data-photo-keys='["Pick up & Delivery 1","Pick up & Delivery 2","Pick up & Delivery 3","Pick up & Delivery 4"]'>
+    <div class="card" data-section-name="Deliver & Pick up" data-photo-keys='["Pick up & Delivery.1","Pick up & Delivery.2","Pick up & Delivery.3","Pick up & Delivery.4"]'>
       <h3><span class="hl-yellow">Deliver &amp; Pick up</span></h3>
       <span class="badge">Fast Pick Up &amp; Delivery</span>
       <p class="card-desc">Doorstep collection and return delivery for laundry, dry cleaning, upholstery items, and equipment across Ishaka-Bushenyi and Fort Portal.</p>
@@ -705,41 +705,42 @@
   </div>
 
   <script>
-    const NEWS_KEY = 'orashine_news_v3';
+    const NEWS_KEY = 'orashine_news_v4';
     const AUTO_FLIP_MS = 2000;
+    const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.jfif', '.JPG', '.JPEG', '.PNG', '.WEBP', '.JFIF'];
+    const FOLDERS = ['', 'images/', 'img/', 'assets/', 'photos/'];
 
-    // Paste your exact repo-relative or CDN URLs here so every photo is deterministic.
-    // Any entry left empty (or that fails to load) automatically shows a branded fallback SVG.
+    // Exact requested image map (update values to full URLs or subfolders if needed)
     const IMAGE_MANIFEST = {
-      'logo': 'IMAGE O. Logo.jpg',
-      'Laundry 1': 'Laundry 1.jpg',
-      'Laundry 2': 'Laundry 2.jpg',
-      'Laundry 3': 'Laundry 3.jpg',
-      'Laundry 4': 'Laundry 4.jpg',
-      'Dry Cleaning 1': 'Dry Cleaning 1.jpg',
-      'Dry Cleaning 2': 'Dry Cleaning 2.jpg',
-      'Dry Cleaning 3': 'Dry Cleaning 3.jpg',
-      'Dry Cleaning 4': 'Dry Cleaning 4.jpg',
-      'Home Cleaning (& Upholstery) 1': 'Home Cleaning (& Upholstery) 1.jpg',
-      'Home Cleaning (& Upholstery) 2': 'Home Cleaning (& Upholstery) 2.jpg',
-      'Home Cleaning (& Upholstery) 3': 'Home Cleaning (& Upholstery) 3.jpg',
-      'Home Cleaning (& Upholstery) 4': 'Home Cleaning (& Upholstery) 4.jpg',
-      'Compound Cleaning (& Land scaping) 1': 'Compound Cleaning (& Land scaping) 1.jpg',
-      'Compound Cleaning (& Land scaping) 2': 'Compound Cleaning (& Land scaping) 2.jpg',
-      'Compound Cleaning (& Land scaping) 3': 'Compound Cleaning (& Land scaping) 3.jpg',
-      'Compound Cleaning (& Land scaping) 4': 'Compound Cleaning (& Land scaping) 4.jpg',
-      '1. seliing of Cleaning equipment (& Materials)': '1. seliing of Cleaning equipment (& Materials).jpg',
-      '2. seliing of Cleaning equipment (& Materials)': '2. seliing of Cleaning equipment (& Materials).jpg',
-      '3. seliing of Cleaning equipment (& Materials)': '3. seliing of Cleaning equipment (& Materials).jpg',
-      '4. seliing of Cleaning equipment (& Materials)': '4. seliing of Cleaning equipment (& Materials).jpg',
-      'REPAIR OF LAUNDRY EQUIPMENT 1': 'REPAIR OF LAUNDRY EQUIPMENT 1.jpg',
-      'REPAIR OF LAUNDRY EQUIPMENT 2': 'REPAIR OF LAUNDRY EQUIPMENT 2.jpg',
-      'REPAIR OF LAUNDRY EQUIPMENT 3': 'REPAIR OF LAUNDRY EQUIPMENT 3.jpg',
-      'REPAIR OF LAUNDRY EQUIPMENT 4': 'REPAIR OF LAUNDRY EQUIPMENT 4.jpg',
-      'Pick up & Delivery 1': 'Pick up & Delivery 1.jpg',
-      'Pick up & Delivery 2': 'Pick up & Delivery 2.jpg',
-      'Pick up & Delivery 3': 'Pick up & Delivery 3.jpg',
-      'Pick up & Delivery 4': 'Pick up & Delivery 4.jpg'
+      '0. Our Logo': '0. Our Logo',
+      'Laundry 1': 'Laundry 1',
+      'Laundry 2': 'Laundry 2',
+      'Laundry 3': 'Laundry 3',
+      'Laundry 4': 'Laundry 4',
+      'Dry Cleaning 1': 'Dry Cleaning 1',
+      'Dry Cleaning 2': 'Dry Cleaning 2',
+      'Dry Cleaning 3': 'Dry Cleaning 3',
+      'Dry Cleaning 4': 'Dry Cleaning 4',
+      'Home Cleaning (& Upholstery) 1': 'Home Cleaning (& Upholstery) 1',
+      'Home Cleaning (& Upholstery) 2': 'Home Cleaning (& Upholstery) 2',
+      'Home Cleaning (& Upholstery) 3': 'Home Cleaning (& Upholstery) 3',
+      'Home Cleaning (& Upholstery) 4': 'Home Cleaning (& Upholstery) 4',
+      'Compound Cleaning (& Land scaping) 1': 'Compound Cleaning (& Land scaping) 1',
+      'Compound Cleaning (& Land scaping) 2': 'Compound Cleaning (& Land scaping) 2',
+      'Compound Cleaning (& Land scaping) 3': 'Compound Cleaning (& Land scaping) 3',
+      'Compound Cleaning (& Land scaping) 4': 'Compound Cleaning (& Land scaping) 4',
+      '1. Selling of Cleaning Equipment (& Materials)': '1. Selling of Cleaning Equipment (& Materials)',
+      '2. Selling of Cleaning Equipment (& Materials)': '2. Selling of Cleaning Equipment (& Materials)',
+      '3. Selling of Cleaning Equipment (& Materials)': '3. Selling of Cleaning Equipment (& Materials)',
+      '4. Selling of Cleaning Equipment (& Materials)': '4. Selling of Cleaning Equipment (& Materials)',
+      'REPAIR OF LAUNDRY EQUIPMENT. 1': 'REPAIR OF LAUNDRY EQUIPMENT. 1',
+      'REPAIR OF LAUNDRY EQUIPMENT. 2': 'REPAIR OF LAUNDRY EQUIPMENT. 2',
+      'REPAIR OF LAUNDRY EQUIPMENT. 3': 'REPAIR OF LAUNDRY EQUIPMENT. 3',
+      'REPAIR OF LAUNDRY EQUIPMENT. 4': 'REPAIR OF LAUNDRY EQUIPMENT. 4',
+      'Pick up & Delivery.1': 'Pick up & Delivery.1',
+      'Pick up & Delivery.2': 'Pick up & Delivery.2',
+      'Pick up & Delivery.3': 'Pick up & Delivery.3',
+      'Pick up & Delivery.4': 'Pick up & Delivery.4'
     };
 
     const defaultNews = [
@@ -754,7 +755,7 @@
         tag: 'Deliver & Pick up',
         date: 'Dec 2026',
         title: 'Fast Pick Up & Delivery Active',
-        img: 'Pick up & Delivery 1',
+        img: 'Pick up & Delivery.1',
         body: 'Doorstep pickup and return delivery for homes, hostels, and offices.'
       }
     ];
@@ -764,13 +765,13 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .slice(0, 42);
+        .slice(0, 44);
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
         <rect width="800" height="500" fill="#003d54"/>
         <rect x="28" y="28" width="744" height="444" rx="22" fill="#007ba7" stroke="#facc15" stroke-width="6"/>
-        <text x="400" y="210" text-anchor="middle" fill="#fde047" font-family="system-ui,sans-serif" font-size="40" font-weight="900">ORA-SHINE (U) LTD</text>
-        <text x="400" y="275" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="26" font-weight="700">${safe}</text>
-        <text x="400" y="330" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="20">Clean Bulungi &amp; Shine!</text>
+        <text x="400" y="205" text-anchor="middle" fill="#fde047" font-family="system-ui,sans-serif" font-size="38" font-weight="900">ORA-SHINE (U) LTD</text>
+        <text x="400" y="272" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="25" font-weight="700">${safe}</text>
+        <text x="400" y="328" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="20">Clean Bulungi &amp; Shine!</text>
       </svg>`;
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
@@ -786,22 +787,60 @@
         .join('/');
     }
 
-    function attachGuaranteedImage(imgEl, keyOrUrl, altText) {
+    function buildCandidates(keyOrUrl) {
       const raw = String(keyOrUrl || '').trim();
+      if (!raw) return [];
       const mapped = Object.prototype.hasOwnProperty.call(IMAGE_MANIFEST, raw) ? IMAGE_MANIFEST[raw] : raw;
-      const fallbackDataUrl = makeFallbackSvg(altText || raw);
+      if (/^https?:\/\//i.test(mapped) || mapped.startsWith('data:')) return [mapped];
 
-      imgEl.alt = altText || raw;
-      imgEl.onerror = () => {
-        imgEl.onerror = null;
-        imgEl.src = fallbackDataUrl;
+      const hasExt = /\.(jpe?g|png|webp|gif|jfif)$/i.test(mapped);
+      const stem = hasExt ? mapped.replace(/\.(jpe?g|png|webp|gif|jfif)$/i, '').trim() : mapped;
+      const variants = new Set([mapped, stem]);
+
+      if (raw === '0. Our Logo') {
+        variants.add('Logo image (9)');
+        variants.add('IMAGE O. Logo');
+      }
+
+      const urls = [];
+      const pushUrl = (p) => {
+        const enc = encodePathSafely(p);
+        if (!urls.includes(enc)) urls.push(enc);
       };
 
-      if (!mapped) {
+      variants.forEach(v => {
+        const vHasExt = /\.(jpe?g|png|webp|gif|jfif)$/i.test(v);
+        const vStem = vHasExt ? v.replace(/\.(jpe?g|png|webp|gif|jfif)$/i, '').trim() : v;
+        FOLDERS.forEach(folder => {
+          if (vHasExt) pushUrl(`${folder}${v}`);
+          EXTENSIONS.forEach(ext => pushUrl(`${folder}${vStem}${ext}`));
+        });
+      });
+
+      return urls;
+    }
+
+    function attachGuaranteedImage(imgEl, keyOrUrl, altText) {
+      const candidates = buildCandidates(keyOrUrl);
+      const fallbackDataUrl = makeFallbackSvg(altText || keyOrUrl);
+      let idx = 0;
+
+      imgEl.alt = altText || keyOrUrl;
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = fallbackDataUrl;
+        }
+      };
+
+      if (!candidates.length) {
         imgEl.src = fallbackDataUrl;
         return;
       }
-      imgEl.src = encodePathSafely(mapped);
+      imgEl.src = candidates[0];
     }
 
     function openM(id) { document.getElementById(id).classList.add('open'); }
@@ -843,7 +882,7 @@
 
           const img = document.createElement('img');
           img.loading = 'eager';
-          attachGuaranteedImage(img, key, `${sectionName} Image ${idx + 1}`);
+          attachGuaranteedImage(img, key, `${key || sectionName + ' Image ' + (idx + 1)}`);
 
           slide.appendChild(img);
           track.appendChild(slide);
